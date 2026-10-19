@@ -34,9 +34,9 @@ Revert: edit `work.json`.
 ### DEC-2026-10-19-05: Section rail — coined words, vertical, ≥1180px only
 Context: Kev asked for a left-edge orientation aid "with one intriguing, curiously familiar Eigenwort" per stop, and "very responsive".
 Options: horizontal labels (overlap content below ~1500px) · vertical words for every stop (≈800px tall, exceeds laptop viewports) · dots with the active word unfolding vertically, others on hover.
-Decision: the third. Words: Firstlight · Storycraft · Proofreel · Heartwiring · Afterwords · Framesmithy · Chainworks · Openline — brand vocabulary, same in EN/DE/RU; the translated section name sits beside the word. Hidden below 1180px (gutter < 44px); the mobile dropdown covers orientation there. Scrollspy computes inline on scroll (no rAF) so it works in throttled tabs.
+Decision: the third. Words: Firstlight · Storycraft · Proofreel · Heartwiring · Afterwords · Framesmithy · Chainworks · Openline — brand vocabulary, same in EN/DE/RU; the translated section name sits beside the word. Hidden below 1180px (gutter < 44px); the mobile dropdown covers orientation there. Scrollspy computes inline on scroll (no rAF). Correction, same day: the earlier claim that this "works in throttled tabs" was wrong — scroll events are dispatched in the same rendering step as rAF callbacks, so a hidden tab fires neither (HTML spec "update the rendering"; reproduced in the hidden Browser pane). Inline stays because eight rect reads need no coalescing, not because of hidden tabs.
 Evidence: VERIFIED — rail 25×325px at left 14px on 1280×800, content starts at 51px (no overlap); 8 stops; active word/name update on scroll.
-Revert: remove `SectionRail` + `.rail*` CSS + `rail.*` i18n keys.
+Revert: remove `SectionRail` + `.srail*` CSS + `rail.*` i18n keys (`.rail*` is the Builder's key/value list — leave it).
 
 ### DEC-2026-10-19-06: Hero role reads "Storyteller · Animator · Copywriter"
 Context: Kev: "Storyteller - animator - copywriter lassen glaube ich." Read as adopt the new triple (he named the new one, not the old).
@@ -44,3 +44,10 @@ Options: keep "Director · Copywriter · Builder" · adopt the new triple.
 Decision: adopt; applied to `hero.portraitRole`, the unused `hero.eyebrow`, `footer.role`, and the page `<title>` ("Kev — Storyteller & Animator").
 Evidence: INFERRED from the message wording. One-line revert if he meant the old one.
 Revert: restore the four strings in `i18n.jsx` + `index.html`.
+
+### DEC-2026-10-19-07: Review-pass fixes (4-lens workflow, 25 findings, 11 real)
+Context: Adversarial review of deb965b surfaced 14 surviving findings (3 duplicates).
+Decision: fixed in one commit — headline "One story, four crafts." (grid has four cards); `work.json?v=2` via `REEL_MANIFEST_V` (was never bumped, cached manifests would hide new pieces); lightbox caption moved to the top-left so it never covers the native control bar (with the link row it overlapped by 42px at 1280×800); rail labels are now an overlay centred on their dot with an ink backdrop, one at a time, so dots never move under the pointer (they moved up to 47px) and the full-bleed marquee no longer scrolls through the letters; $TOAD series title open-ended ("chapter by chapter") since `ongoing`; the four clip titles localised; DE PsyopAnime body "im Stil des Kanals"; DE service strings back to the file's no-anglicism rule.
+Not changed (refuted or taste): `linkLabel` always "View on X" (every current link is an X post); listeners registered below 1180px (cost is eight rect reads); RU "Проекты" for Building; "Аниматор" ambiguity.
+Evidence: VERIFIED — see the workflow journal wf_508e139b-34a; post-fix browser probe recorded in the commit message.
+Revert: this commit.

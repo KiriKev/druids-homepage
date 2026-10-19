@@ -307,9 +307,8 @@ function SectionRail() {
   useEffect(() => {
     const els = RAIL_STOPS.map((s) => document.getElementById(s.id)).filter(Boolean);
     if (!els.length) return;
-    // Eight rect reads per scroll event — cheap enough to run inline,
-    // and it stays correct in throttled background tabs where a rAF
-    // would wait for a frame that never comes.
+    // Eight rect reads per scroll event — cheap enough to run inline;
+    // nothing to coalesce.
     const compute = () => {
       const horizon = window.innerHeight * 0.35;
       let current = els[0].id;
@@ -926,6 +925,8 @@ function VideoPlayer({ src, poster, t, preview = false, playLabelKey = "work.pla
 // instantly; without one the browser has to fetch enough of the video
 // to decode a frame.
 const REEL_MANIFEST = "work.json";
+// Bump whenever work.json changes — index.html bumps the scripts, this bumps the data.
+const REEL_MANIFEST_V = 2;
 const REEL_HOME_MAX = 6;
 const REEL_KINDS = ["all", "brand", "community", "private"];
 
@@ -963,7 +964,7 @@ function useReelEntries() {
   const [entries, setEntries] = useState(null);
   useEffect(() => {
     let dead = false;
-    fetch(`${REEL_MANIFEST}?v=1`)
+    fetch(`${REEL_MANIFEST}?v=${REEL_MANIFEST_V}`)
       .then((r) => (r.ok ? r.json() : []))
       .then((items) => {
         if (dead) return;

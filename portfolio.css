@@ -1796,16 +1796,19 @@ video.lb__media { cursor: default; outline: 1px solid var(--rule); }
 }
 .lb__counter span { color: var(--gold); opacity: 0.7; margin: 0 6px; }
 .lb__caption {
+  /* Top-left, away from the video's native control bar along its
+     bottom edge; the close button owns the top-right corner. */
   position: absolute;
-  left: 28px; bottom: 20px;
+  left: 28px; top: 24px;
   display: flex; flex-direction: column; gap: 6px;
   max-width: min(52ch, 60vw);
   padding: 14px 18px;
   border-radius: 4px;
-  background: linear-gradient(180deg, rgba(7, 13, 12, 0.55), rgba(7, 13, 12, 0.85));
+  background: linear-gradient(180deg, rgba(7, 13, 12, 0.85), rgba(7, 13, 12, 0.55));
   border: 1px solid var(--rule);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
+  pointer-events: none;
 }
 .lb__caption-tag {
   font-family: var(--ff-mono);
@@ -1832,7 +1835,7 @@ video.lb__media { cursor: default; outline: 1px solid var(--rule); }
 .lb__caption-link:hover { color: var(--gold-glow); border-color: var(--gold-glow); }
 
 @media (max-width: 720px) {
-  .lb__caption { left: 14px; bottom: 14px; max-width: 80vw; padding: 10px 12px; }
+  .lb__caption { left: 14px; top: 14px; max-width: calc(100vw - 14px - 36px - 14px - 14px); padding: 10px 12px; }
   .lb__close { top: 14px; right: 14px; width: 36px; height: 36px; }
   .lb__nav { width: 40px; height: 40px; }
   .lb__nav--prev { left: 8px; }
@@ -2794,8 +2797,9 @@ video.lb__media { cursor: default; outline: 1px solid var(--rule); }
 .srail__list {
   list-style: none; margin: 0; padding: 0;
   display: flex; flex-direction: column; align-items: center;
-  gap: 14px;
+  gap: 16px;
 }
+.srail__stop { position: relative; }
 .srail__stop a {
   display: flex; flex-direction: column; align-items: center;
   gap: 8px;
@@ -2818,13 +2822,25 @@ video.lb__media { cursor: default; outline: 1px solid var(--rule); }
   opacity: 1;
 }
 .srail__text {
+  /* Overlay beside the dot, centred on it, so unfolding never moves
+     the dots. One label at a time: hovering any stop hides the active
+     one's. Solid ink behind it because the worked-for marquee is
+     full-bleed and would otherwise scroll through the letters. */
+  position: absolute;
+  left: 14px; top: 50%;
+  transform: translate(-6px, -50%);
   display: flex; gap: 5px; align-items: flex-end;
-  max-height: 0; opacity: 0; overflow: hidden;
-  transition: max-height .45s cubic-bezier(.2,.7,.2,1), opacity .3s;
+  padding: 4px 3px;
+  border-radius: 3px;
+  background: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s, transform .35s cubic-bezier(.2,.7,.2,1);
 }
 .srail__stop.is-active .srail__text,
 .srail__stop a:hover .srail__text,
-.srail__stop a:focus-visible .srail__text { max-height: 170px; opacity: 1; }
+.srail__stop a:focus-visible .srail__text { opacity: 1; transform: translate(0, -50%); }
+.srail__list:has(a:hover) .srail__stop.is-active:not(:hover) .srail__text { opacity: 0; }
 .srail__word,
 .srail__name {
   writing-mode: vertical-rl;

@@ -18,7 +18,7 @@
     },
     "body": {
       "en": "PsyopAnime’s contest asked for a controversial news segment in its own style. Mine builds on the released Fauci emails and makes the case that he knew the second mRNA dose could trigger cytokine storms linked to miscarriages — explained through animation, while parodying his appearance before Congress. Three minutes, scripted, voiced and animated end to end.",
-      "de": "PsyopAnimes Wettbewerb verlangte einen kontroversen Nachrichtenbeitrag im eigenen Stil. Meiner stützt sich auf die veröffentlichten Fauci-E-Mails und legt dar, dass er wusste, dass die zweite mRNA-Dosis Zytokinstürme auslösen kann, die mit Fehlgeburten in Verbindung stehen — per Animation erklärt, während sein Auftritt vor dem Kongress parodiert wird. Drei Minuten, von Skript über Stimme bis Animation aus einer Hand.",
+      "de": "PsyopAnimes Wettbewerb verlangte einen kontroversen Nachrichtenbeitrag im Stil des Kanals. Meiner stützt sich auf die veröffentlichten Fauci-E-Mails und legt dar, dass er wusste, dass die zweite mRNA-Dosis Zytokinstürme auslösen kann, die mit Fehlgeburten in Verbindung stehen — per Animation erklärt, während sein Auftritt vor dem Kongress parodiert wird. Drei Minuten, von Skript über Stimme bis Animation aus einer Hand.",
       "ru": "Конкурс PsyopAnime требовал провокационный новостной сюжет в их стиле. Мой опирается на обнародованные письма Фаучи и показывает, что он знал: вторая доза мРНК-вакцины может вызывать цитокиновый шторм, связанный с выкидышами. Объяснено через анимацию, с пародией на его выступление перед Конгрессом. Три минуты: сценарий, озвучка и анимация — всё от начала до конца."
     }
   },
@@ -31,7 +31,11 @@
     "aspect": "16/9",
     "series": "toad-ath",
     "link": "https://x.com/germanarc1/status/2095851179011961067",
-    "title": "This is how legends start."
+    "title": {
+      "en": "This is how legends start.",
+      "de": "So beginnen Legenden.",
+      "ru": "Так начинаются легенды."
+    }
   },
   {
     "id": "2026-09-04-toad-04",
@@ -42,7 +46,11 @@
     "aspect": "16/9",
     "series": "toad-ath",
     "link": "https://x.com/germanarc1/status/2095873423150817563",
-    "title": "The final battle will be epic."
+    "title": {
+      "en": "The final battle will be epic.",
+      "de": "Die letzte Schlacht wird episch.",
+      "ru": "Финальная битва будет эпической."
+    }
   },
   {
     "id": "2026-08-26-toad-02",
@@ -53,7 +61,11 @@
     "aspect": "16/9",
     "series": "toad-ath",
     "link": "https://x.com/thetoadmeme_/status/2092412736441585869",
-    "title": "No one can stop us."
+    "title": {
+      "en": "No one can stop us.",
+      "de": "Niemand kann uns aufhalten.",
+      "ru": "Нас никому не остановить."
+    }
   },
   {
     "id": "2026-08-23-toad-01",
@@ -64,9 +76,9 @@
     "aspect": "75/56",
     "series": "toad-ath",
     "seriesTitle": {
-      "en": "All-time high, told in four parts.",
-      "de": "Allzeithoch, in vier Teilen erzählt.",
-      "ru": "Исторический максимум — в четырёх частях."
+      "en": "All-time high, told chapter by chapter.",
+      "de": "Allzeithoch, Kapitel für Kapitel erzählt.",
+      "ru": "Исторический максимум — глава за главой."
     },
     "ongoing": true,
     "link": "https://x.com/thetoadmeme_/status/2091642002064416818",
@@ -75,7 +87,11 @@
       "de": "Community · $TOAD · Fortlaufende Geschichte",
       "ru": "Сообщество · $TOAD · Продолжающаяся история"
     },
-    "title": "Every empire starts with a signal.",
+    "title": {
+      "en": "Every empire starts with a signal.",
+      "de": "Jedes Imperium beginnt mit einem Signal.",
+      "ru": "Каждая империя начинается с сигнала."
+    },
     "body": {
       "en": "The $TOAD community wanted its run to an all-time high told as a story, not a chart: four connected animations so far, each released as a chapter the holders rally around — with the final part still to come.",
       "de": "Die $TOAD-Community wollte ihren Weg zum Allzeithoch als Geschichte erzählt sehen, nicht als Chart: bisher vier zusammenhängende Animationen, jede als Kapitel veröffentlicht, hinter dem sich die Holder versammeln — der letzte Teil folgt.",
