@@ -7,14 +7,14 @@
     "poster": "posters/psyopanime-second-dose.webp",
     "aspect": "16/9",
     "tag": {
-      "en": "PsyopAnime · Contest Entry · News Parody",
-      "de": "PsyopAnime · Wettbewerbsbeitrag · Nachrichtenparodie",
-      "ru": "PsyopAnime · Конкурсная работа · Пародия на новости"
+      "en": "PsyopAnime · News Parody · 3 min",
+      "de": "PsyopAnime · Nachrichtenparodie · 3 Min.",
+      "ru": "PsyopAnime · Пародия на новости · 3 мин"
     },
     "title": {
-      "en": "The second dose, on the record.",
-      "de": "Die zweite Dosis, aktenkundig.",
-      "ru": "Вторая доза — под протокол."
+      "en": "The miscarriages Fauci knew about.",
+      "de": "Die Fehlgeburten, von denen Fauci wusste.",
+      "ru": "Выкидыши, о которых знал Фаучи."
     },
     "body": {
       "en": "PsyopAnime’s contest asked for a controversial news segment in its own style. Mine builds on the released Fauci emails and makes the case that he knew the second mRNA dose could trigger cytokine storms linked to miscarriages — explained through animation, while parodying his appearance before Congress. Three minutes, scripted, voiced and animated end to end.",
@@ -76,11 +76,10 @@
     "aspect": "75/56",
     "series": "toad-ath",
     "seriesTitle": {
-      "en": "All-time high, told chapter by chapter.",
-      "de": "Allzeithoch, Kapitel für Kapitel erzählt.",
-      "ru": "Исторический максимум — глава за главой."
+      "en": "All-time high, told in four parts.",
+      "de": "Allzeithoch, in vier Teilen erzählt.",
+      "ru": "Исторический максимум — в четырёх частях."
     },
-    "ongoing": true,
     "link": "https://x.com/thetoadmeme_/status/2091642002064416818",
     "tag": {
       "en": "Community · $TOAD · Running story",
@@ -93,9 +92,9 @@
       "ru": "Каждая империя начинается с сигнала."
     },
     "body": {
-      "en": "The $TOAD community wanted its run to an all-time high told as a story, not a chart: four connected animations so far, each released as a chapter the holders rally around — with the final part still to come.",
-      "de": "Die $TOAD-Community wollte ihren Weg zum Allzeithoch als Geschichte erzählt sehen, nicht als Chart: bisher vier zusammenhängende Animationen, jede als Kapitel veröffentlicht, hinter dem sich die Holder versammeln — der letzte Teil folgt.",
-      "ru": "Сообщество $TOAD хотело увидеть свой путь к историческому максимуму как историю, а не как график: пока четыре связанные анимации, каждая — глава, вокруг которой собираются холдеры; финальная часть впереди."
+      "en": "The $TOAD community wanted its run to an all-time high told as a story, not a chart: four connected animations, each released as a chapter the holders rally around.",
+      "de": "Die $TOAD-Community wollte ihren Weg zum Allzeithoch als Geschichte erzählt sehen, nicht als Chart: vier zusammenhängende Animationen, jede als Kapitel veröffentlicht, hinter dem sich die Holder versammeln.",
+      "ru": "Сообщество $TOAD хотело увидеть свой путь к историческому максимуму как историю, а не как график: четыре связанные анимации, каждая — глава, вокруг которой собираются холдеры."
     }
   },
   {

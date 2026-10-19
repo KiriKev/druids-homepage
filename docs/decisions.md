@@ -27,7 +27,7 @@ Revert: delete the five files + entries; masters remain at `D:\KI\Outputs\Toad\�
 ### DEC-2026-10-19-04: TOAD clip ↔ post mapping, story order, series cover
 Context: Four unnamed master files, four X posts; which is which was not stated.
 Options: trust file mtimes · match by duration/resolution against the posts' media.
-Decision: matched by duration+resolution via api.fxtwitter.com: post 1 = 70.9 s 2400×1792 = "toad x pump"; post 2 = 17.8 s = "candle golem"; post 3 ("Part 1/3") = 31.1 s = "pepe x candle"; post 4 ("Part 2/3") = 50.7 s = "toad candle sea". Series opens at part one; same-day clips sort by id; the series tile wears part one's poster; `ongoing: true` because posts 3/4 are labelled 1/3 and 2/3.
+Decision: matched by duration+resolution via api.fxtwitter.com: post 1 = 70.9 s 2400×1792 = "toad x pump"; post 2 = 17.8 s = "candle golem"; post 3 ("Part 1/3") = 31.1 s = "pepe x candle"; post 4 ("Part 2/3") = 50.7 s = "toad candle sea". Series opens at part one; same-day clips sort by id; the series tile wears part one's poster; `ongoing: true` because posts 3/4 are labelled 1/3 and 2/3. Correction, same day (REPORTED by Kev): the story is finished — `ongoing` removed, title back to "told in four parts", body no longer promises a final part.
 Evidence: VERIFIED — ffmpeg durations vs fxtwitter `media.videos[].duration`, all four within 0.05 s.
 Revert: edit `work.json`.
 
@@ -47,7 +47,7 @@ Revert: restore the four strings in `i18n.jsx` + `index.html`.
 
 ### DEC-2026-10-19-07: Review-pass fixes (4-lens workflow, 25 findings, 11 real)
 Context: Adversarial review of deb965b surfaced 14 surviving findings (3 duplicates).
-Decision: fixed in one commit — headline "One story, four crafts." (grid has four cards); `work.json?v=2` via `REEL_MANIFEST_V` (was never bumped, cached manifests would hide new pieces); lightbox caption moved to the top-left so it never covers the native control bar (with the link row it overlapped by 42px at 1280×800); rail labels are now an overlay centred on their dot with an ink backdrop, one at a time, so dots never move under the pointer (they moved up to 47px) and the full-bleed marquee no longer scrolls through the letters; $TOAD series title open-ended ("chapter by chapter") since `ongoing`; the four clip titles localised; DE PsyopAnime body "im Stil des Kanals"; DE service strings back to the file's no-anglicism rule.
+Decision: fixed in one commit — headline "One story, four crafts." (grid has four cards); `work.json?v=2` via `REEL_MANIFEST_V` (was never bumped, cached manifests would hide new pieces); lightbox caption moved to the top-left so it never covers the native control bar (with the link row it overlapped by 42px at 1280×800); rail labels are now an overlay centred on their dot with an ink backdrop, one at a time, so dots never move under the pointer (they moved up to 47px) and the full-bleed marquee no longer scrolls through the letters; $TOAD series title open-ended ("chapter by chapter") since `ongoing` (reverted the same day, see DEC-04 correction); the four clip titles localised; DE PsyopAnime body "im Stil des Kanals"; DE service strings back to the file's no-anglicism rule.
 Not changed (refuted or taste): `linkLabel` always "View on X" (every current link is an X post); listeners registered below 1180px (cost is eight rect reads); RU "Проекты" for Building; "Аниматор" ambiguity.
 Evidence: VERIFIED — see the workflow journal wf_508e139b-34a; post-fix browser probe recorded in the commit message.
 Revert: this commit.
