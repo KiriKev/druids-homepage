@@ -1,8 +1,91 @@
 [
   {
+    "id": "2026-09-26-psyopanime-second-dose",
+    "date": "2026-09-26",
+    "kind": "community",
+    "src": "videos/psyopanime-second-dose.mp4",
+    "poster": "posters/psyopanime-second-dose.webp",
+    "aspect": "16/9",
+    "tag": {
+      "en": "PsyopAnime · Contest Entry · News Parody",
+      "de": "PsyopAnime · Wettbewerbsbeitrag · Nachrichtenparodie",
+      "ru": "PsyopAnime · Конкурсная работа · Пародия на новости"
+    },
+    "title": {
+      "en": "The second dose, on the record.",
+      "de": "Die zweite Dosis, aktenkundig.",
+      "ru": "Вторая доза — под протокол."
+    },
+    "body": {
+      "en": "PsyopAnime’s contest asked for a controversial news segment in its own style. Mine builds on the released Fauci emails and makes the case that he knew the second mRNA dose could trigger cytokine storms linked to miscarriages — explained through animation, while parodying his appearance before Congress. Three minutes, scripted, voiced and animated end to end.",
+      "de": "PsyopAnimes Wettbewerb verlangte einen kontroversen Nachrichtenbeitrag im eigenen Stil. Meiner stützt sich auf die veröffentlichten Fauci-E-Mails und legt dar, dass er wusste, dass die zweite mRNA-Dosis Zytokinstürme auslösen kann, die mit Fehlgeburten in Verbindung stehen — per Animation erklärt, während sein Auftritt vor dem Kongress parodiert wird. Drei Minuten, von Skript über Stimme bis Animation aus einer Hand.",
+      "ru": "Конкурс PsyopAnime требовал провокационный новостной сюжет в их стиле. Мой опирается на обнародованные письма Фаучи и показывает, что он знал: вторая доза мРНК-вакцины может вызывать цитокиновый шторм, связанный с выкидышами. Объяснено через анимацию, с пародией на его выступление перед Конгрессом. Три минуты: сценарий, озвучка и анимация — всё от начала до конца."
+    }
+  },
+  {
+    "id": "2026-09-04-toad-03",
+    "date": "2026-09-04",
+    "kind": "community",
+    "src": "videos/toad-03-legends.mp4",
+    "poster": "posters/toad-03-legends.webp",
+    "aspect": "16/9",
+    "series": "toad-ath",
+    "link": "https://x.com/germanarc1/status/2095851179011961067",
+    "title": "This is how legends start."
+  },
+  {
+    "id": "2026-09-04-toad-04",
+    "date": "2026-09-04",
+    "kind": "community",
+    "src": "videos/toad-04-final-battle.mp4",
+    "poster": "posters/toad-04-final-battle.webp",
+    "aspect": "16/9",
+    "series": "toad-ath",
+    "link": "https://x.com/germanarc1/status/2095873423150817563",
+    "title": "The final battle will be epic."
+  },
+  {
+    "id": "2026-08-26-toad-02",
+    "date": "2026-08-26",
+    "kind": "community",
+    "src": "videos/toad-02-unstoppable.mp4",
+    "poster": "posters/toad-02-unstoppable.webp",
+    "aspect": "16/9",
+    "series": "toad-ath",
+    "link": "https://x.com/thetoadmeme_/status/2092412736441585869",
+    "title": "No one can stop us."
+  },
+  {
+    "id": "2026-08-23-toad-01",
+    "date": "2026-08-23",
+    "kind": "community",
+    "src": "videos/toad-01-signal.mp4",
+    "poster": "posters/toad-01-signal.webp",
+    "aspect": "75/56",
+    "series": "toad-ath",
+    "seriesTitle": {
+      "en": "All-time high, told in four parts.",
+      "de": "Allzeithoch, in vier Teilen erzählt.",
+      "ru": "Исторический максимум — в четырёх частях."
+    },
+    "ongoing": true,
+    "link": "https://x.com/thetoadmeme_/status/2091642002064416818",
+    "tag": {
+      "en": "Community · $TOAD · Running story",
+      "de": "Community · $TOAD · Fortlaufende Geschichte",
+      "ru": "Сообщество · $TOAD · Продолжающаяся история"
+    },
+    "title": "Every empire starts with a signal.",
+    "body": {
+      "en": "The $TOAD community wanted its run to an all-time high told as a story, not a chart: four connected animations so far, each released as a chapter the holders rally around — with the final part still to come.",
+      "de": "Die $TOAD-Community wollte ihren Weg zum Allzeithoch als Geschichte erzählt sehen, nicht als Chart: bisher vier zusammenhängende Animationen, jede als Kapitel veröffentlicht, hinter dem sich die Holder versammeln — der letzte Teil folgt.",
+      "ru": "Сообщество $TOAD хотело увидеть свой путь к историческому максимуму как историю, а не как график: пока четыре связанные анимации, каждая — глава, вокруг которой собираются холдеры; финальная часть впереди."
+    }
+  },
+  {
     "id": "2026-08-19-marinas-erbe-1",
     "date": "2026-08-19",
-    "kind": "short",
+    "kind": "private",
     "src": "videos/marinas-erbe-1.mp4",
     "poster": "posters/marinas-erbe-1.webp",
     "aspect": "16/9",
@@ -71,7 +154,7 @@
   {
     "id": "2026-06-06-memory-film",
     "date": "2026-06-06",
-    "kind": "short",
+    "kind": "private",
     "src": "videos/andrej_best_of.mp4",
     "poster": "posters/andrej_best_of.webp",
     "aspect": "16/9",
@@ -94,7 +177,7 @@
   {
     "id": "2026-06-04-reactions",
     "date": "2026-06-04",
-    "kind": "short",
+    "kind": "private",
     "src": "videos/work-4.mp4",
     "poster": "posters/work-4.webp",
     "aspect": "16/9",

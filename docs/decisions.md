@@ -1,0 +1,46 @@
+# Decisions
+
+Non-trivial choices made without Kev in the room. Newest at the bottom.
+Evidence tags: VERIFIED = ran it and saw the output · REPORTED = someone said so · INFERRED = reasoned.
+
+### DEC-2026-10-19-01: One audience axis for Services and the reel
+Context: Services said "For Brands / For Private Clients", the reel filtered "Brands / Short films" — two logics for one offer. Kev's own framing: animations for brands, communities, or private people with a story.
+Options: keep format filter (brand/short) · audience filter (brand/community/private) · both axes.
+Decision: audience axis everywhere. `work.json` `kind` ∈ brand|community|private; the audience strip under the Services headline deep-links into `#work` pre-filtered. Unknown kinds fall back to `private`.
+Evidence: VERIFIED — filters return 2/2/3 tiles for brand/community/private; audience click sets chip "Communities" (browser probe, 1280px).
+Revert: this commit.
+
+### DEC-2026-10-19-02: Services collapse to four cards, Storytelling is the headline
+Context: Kev listed Copywriting, AI animations, Storytelling, Copy+Animation incl. UGC, Marketing, Web3 consulting — six overlapping items, "too much text". Automations was not on the list; Kev then asked for "web3 aka automation consulting".
+Options: six cards · four cards with Storytelling as a card · four cards with Storytelling as the headline.
+Decision: I Copywriting · II AI Animation · III Content & Marketing · IV Web3 & Automation Consulting; one-sentence lede + three bullets each; headline "One story, three crafts."; audience strip "For brands · communities · people with a story to tell". Brief-modal topics keep their keys, labels renamed (Automation, Web3 & Finance).
+Evidence: VERIFIED — 4 `.service` cards × 3 bullets, EN/DE/RU titles render (browser probe).
+Revert: this commit.
+
+### DEC-2026-10-19-03: Videos stay in Git, transcoded; R2 later by URL swap
+Context: Masters were 65–524 MB (GitHub hard limit 100 MB/file). Kev: "egal ob git oder cloudflare". R2 needs his Cloudflare account + token, which I cannot create.
+Options: R2 now (blocked on account) · Git with masters (impossible) · Git with web transcodes.
+Decision: h264 1080p-max, CRF 25 (CRF 28 for the two longest), AAC 128k, faststart → 11–47 MB each, 120 MB added. Moving to R2 later only changes `src` in `work.json`.
+Evidence: VERIFIED — `ls -la videos`: toad-01 26.8 MB, toad-02 11.5, toad-03 15.7, toad-04 22.7, psyopanime 50.2.
+Revert: delete the five files + entries; masters remain at `D:\KI\Outputs\Toad\…` and `D:\psyop_really_fin.mp4`.
+
+### DEC-2026-10-19-04: TOAD clip ↔ post mapping, story order, series cover
+Context: Four unnamed master files, four X posts; which is which was not stated.
+Options: trust file mtimes · match by duration/resolution against the posts' media.
+Decision: matched by duration+resolution via api.fxtwitter.com: post 1 = 70.9 s 2400×1792 = "toad x pump"; post 2 = 17.8 s = "candle golem"; post 3 ("Part 1/3") = 31.1 s = "pepe x candle"; post 4 ("Part 2/3") = 50.7 s = "toad candle sea". Series opens at part one; same-day clips sort by id; the series tile wears part one's poster; `ongoing: true` because posts 3/4 are labelled 1/3 and 2/3.
+Evidence: VERIFIED — ffmpeg durations vs fxtwitter `media.videos[].duration`, all four within 0.05 s.
+Revert: edit `work.json`.
+
+### DEC-2026-10-19-05: Section rail — coined words, vertical, ≥1180px only
+Context: Kev asked for a left-edge orientation aid "with one intriguing, curiously familiar Eigenwort" per stop, and "very responsive".
+Options: horizontal labels (overlap content below ~1500px) · vertical words for every stop (≈800px tall, exceeds laptop viewports) · dots with the active word unfolding vertically, others on hover.
+Decision: the third. Words: Firstlight · Storycraft · Proofreel · Heartwiring · Afterwords · Framesmithy · Chainworks · Openline — brand vocabulary, same in EN/DE/RU; the translated section name sits beside the word. Hidden below 1180px (gutter < 44px); the mobile dropdown covers orientation there. Scrollspy computes inline on scroll (no rAF) so it works in throttled tabs.
+Evidence: VERIFIED — rail 25×325px at left 14px on 1280×800, content starts at 51px (no overlap); 8 stops; active word/name update on scroll.
+Revert: remove `SectionRail` + `.rail*` CSS + `rail.*` i18n keys.
+
+### DEC-2026-10-19-06: Hero role reads "Storyteller · Animator · Copywriter"
+Context: Kev: "Storyteller - animator - copywriter lassen glaube ich." Read as adopt the new triple (he named the new one, not the old).
+Options: keep "Director · Copywriter · Builder" · adopt the new triple.
+Decision: adopt; applied to `hero.portraitRole`, the unused `hero.eyebrow`, `footer.role`, and the page `<title>` ("Kev — Storyteller & Animator").
+Evidence: INFERRED from the message wording. One-line revert if he meant the old one.
+Revert: restore the four strings in `i18n.jsx` + `index.html`.

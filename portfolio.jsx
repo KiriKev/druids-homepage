@@ -83,6 +83,11 @@ function Lightbox({ items, startIndex, onClose }) {
         <div className="lb__caption" onClick={(e) => e.stopPropagation()}>
           {cur.tag && <span className="lb__caption-tag">{cur.tag}</span>}
           <span className="lb__caption-title">{cur.caption}</span>
+          {cur.link && (
+            <a className="lb__caption-link" href={cur.link} target="_blank" rel="noopener noreferrer">
+              {cur.linkLabel} <span aria-hidden="true">↗</span>
+            </a>
+          )}
         </div>
       )}
       {total > 1 && (
@@ -275,6 +280,71 @@ function LanguagePicker() {
         </ul>
       )}
     </div>
+  );
+}
+
+// ─── Section rail ─────────────────────────────────────────────────
+// Left-edge orientation on wide screens: a dot per section, the current
+// one lit. Each stop carries a coined word (brand vocabulary, same in
+// every language) and, underneath it, the plain section name so the
+// coinage never has to carry the meaning alone. Inactive words show on
+// hover. Same 35% scroll horizon as the mobile dropdown. Hidden below
+// 1180px (CSS) where the gutter is too narrow for it.
+const RAIL_STOPS = [
+  { id: "top",          word: "Firstlight",  key: "rail.top" },
+  { id: "services",     word: "Storycraft",  key: "nav.services" },
+  { id: "work",         word: "Proofreel",   key: "nav.work" },
+  { id: "approach",     word: "Heartwiring", key: "nav.approach" },
+  { id: "testimonials", word: "Afterwords",  key: "nav.voices" },
+  { id: "tools",        word: "Framesmithy", key: "nav.tools" },
+  { id: "builder",      word: "Chainworks",  key: "rail.builder" },
+  { id: "contact",      word: "Openline",    key: "rail.contact" },
+];
+
+function SectionRail() {
+  const t = useT();
+  const [active, setActive] = useState(RAIL_STOPS[0].id);
+  useEffect(() => {
+    const els = RAIL_STOPS.map((s) => document.getElementById(s.id)).filter(Boolean);
+    if (!els.length) return;
+    // Eight rect reads per scroll event — cheap enough to run inline,
+    // and it stays correct in throttled background tabs where a rAF
+    // would wait for a frame that never comes.
+    const compute = () => {
+      const horizon = window.innerHeight * 0.35;
+      let current = els[0].id;
+      for (const el of els) {
+        if (el.getBoundingClientRect().top <= horizon) current = el.id;
+      }
+      setActive(current);
+    };
+    compute();
+    window.addEventListener("scroll", compute, { passive: true });
+    window.addEventListener("resize", compute);
+    return () => {
+      window.removeEventListener("scroll", compute);
+      window.removeEventListener("resize", compute);
+    };
+  }, []);
+  return (
+    <nav className="srail" aria-label={t("rail.label")}>
+      <ol className="srail__list">
+        {RAIL_STOPS.map((s) => {
+          const on = s.id === active;
+          return (
+            <li key={s.id} className={`srail__stop ${on ? "is-active" : ""}`}>
+              <a href={`#${s.id}`} aria-current={on ? "location" : undefined} aria-label={`${s.word} — ${t(s.key)}`}>
+                <span className="srail__dot" aria-hidden="true" />
+                <span className="srail__text" aria-hidden="true">
+                  <span className="srail__word">{s.word}</span>
+                  <span className="srail__name">{t(s.key)}</span>
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
   );
 }
 
@@ -838,24 +908,26 @@ function VideoPlayer({ src, poster, t, preview = false, playLabelKey = "work.pla
 // editorial grid: media on top, tag / title / body underneath — the
 // same read as the original hand-built reel, just additive. The home
 // page shows the newest REEL_HOME_MAX; work.html shows everything.
-// Two categories — brand / short — drive the filter chips and the
-// Services deep links. Clips that share a `series` key (retainer /
+// Three audiences — brand / community / private — drive the filter
+// chips and the Services audience strip. Clips that share a `series` key (retainer /
 // running brand content) collapse into ONE tile with a clip count, so
 // ongoing work never floods the page; opening it plays the whole
 // series in the lightbox, oldest → newest.
 //
 // Entry shape (work.json):
-//   { id, date: "YYYY-MM-DD", kind: "brand"|"short", src, aspect: "16/9",
-//     title, tag?, client?, body?, poster?, series?, seriesTitle?, ongoing? }
+//   { id, date: "YYYY-MM-DD", kind: "brand"|"community"|"private", src,
+//     aspect: "16/9", title, tag?, client?, body?, poster?, link?,
+//     series?, seriesTitle?, ongoing? }
 // title / tag / client / body / seriesTitle accept a plain string or
 // { en, de, ru }. `tag` is the small line above the title; when absent
-// it is composed as "Kind · Client · Month". `src` may be a relative path or a full URL — host
+// it is composed as "Kind · Client · Month". `link` is the post the clip
+// went out as (shown in the lightbox). `src` may be a relative path or a full URL — host
 // videos off-repo. `poster` (WebP still) is what makes a tile paint
 // instantly; without one the browser has to fetch enough of the video
 // to decode a frame.
 const REEL_MANIFEST = "work.json";
 const REEL_HOME_MAX = 6;
-const REEL_KINDS = ["all", "brand", "short"];
+const REEL_KINDS = ["all", "brand", "community", "private"];
 
 // Localised field: string, or { en, de, ru } → current language, EN fallback.
 function L(v, lang) {
@@ -904,7 +976,9 @@ function useReelEntries() {
         }
         const out = [];
         for (const [key, clips] of groups) {
-          clips.sort((a, b) => a.date.localeCompare(b.date));
+          // Same-day clips fall back to id order so a series stays in
+          // story order no matter how the manifest was edited.
+          clips.sort((a, b) => a.date.localeCompare(b.date) || String(a.id).localeCompare(String(b.id)));
           const last = clips[clips.length - 1];
           const isSeries = clips.length > 1 || !!last.series;
           // The clip that names the series also carries its copy.
@@ -913,12 +987,13 @@ function useReelEntries() {
             key,
             clips,
             date: last.date,
-            kind: last.kind === "brand" ? "brand" : "short",
+            kind: REEL_KINDS.includes(last.kind) && last.kind !== "all" ? last.kind : "private",
             client: last.client || null,
             tag: (isSeries ? lead.tag : last.tag) || null,
-            aspect: last.aspect || "16/9",
-            poster: last.poster || null,
-            src: last.src,
+            // A series tile wears part one — the cover, not the latest frame.
+            aspect: lead.aspect || "16/9",
+            poster: lead.poster || null,
+            src: lead.src,
             title: isSeries ? lead.seriesTitle || lead.client || lead.title : last.title,
             body: isSeries ? lead.body : last.body,
             series: isSeries,
@@ -1065,9 +1140,11 @@ function ReelBody({ limit }) {
       src: c.src,
       caption: L(c.title, lang),
       tag: c.tag ? L(c.tag, lang) : [t(`reel.kind.${e.kind}`), L(c.client || e.client, lang), fmtMonth(c.date, lang)].filter(Boolean).join(" · "),
+      link: c.link || null,
+      linkLabel: t("reel.onX"),
     }));
-    // Series → start at the newest clip; single → the only one.
-    openLightbox(items, items.length - 1);
+    // A series is a story: start at part one.
+    openLightbox(items, 0);
   };
 
   return (
@@ -1155,39 +1232,20 @@ function Approach() {
 }
 
 // ─── Services ─────────────────────────────────────────────────────
-// Cards that map onto a reel filter get a "See recent work" deep link
-// (card index → work.json `kind`).
-const SERVICE_RECENT = { 2: "brand", 3: "short" };
+// Four crafts, one sentence and three bullets each. The audience strip
+// under the headline is the same axis the reel filters on, so every
+// audience is a deep link into #work, pre-filtered.
+const SERVICE_AUDIENCES = ["brand", "community", "private"];
 
 function Services() {
   const t = useT();
-  const cards = [1, 2, 3, 4, 5].map((n) => ({
+  const cards = [1, 2, 3, 4].map((n) => ({
     n,
     title: t(`services.${n}.title`),
     lede: t(`services.${n}.lede`),
-    bullets: [1, 2, 3, 4].map((b) => t(`services.${n}.b${b}`)),
+    bullets: [1, 2, 3].map((b) => t(`services.${n}.b${b}`)),
   }));
-  const roman = ["I.", "II.", "III.", "IV.", "V."];
-  const renderCard = (c, i) => (
-    <article key={c.n} className="service" data-reveal style={{ transitionDelay: `${i * 100}ms` }}>
-      <header className="service__head">
-        <span className="service__index">{roman[i]}</span>
-        <h3 className="service__title">{c.title}</h3>
-      </header>
-      <p className="service__lede">{br(c.lede)}</p>
-      <ul className="service__list">
-        {c.bullets.filter((b) => b && b.trim()).map((b, j) => <li key={j}>{b}</li>)}
-      </ul>
-      {SERVICE_RECENT[c.n] && (
-        <a className="service__recent" href="#work" onClick={() => reelFilter.set(SERVICE_RECENT[c.n])}>
-          {t("services.recent")} <span className="btn__arrow">→</span>
-        </a>
-      )}
-    </article>
-  );
-  // The label sits as the first grid item, spanning cols 2-3 of row 1.
-  // Cards 1-3 occupy row 2 — all three top borders align because they live
-  // in the same grid row.
+  const roman = ["I.", "II.", "III.", "IV."];
   return (
     <section className="services" id="services" data-screen-label="04 Services">
       <div className="section-head" data-reveal>
@@ -1195,16 +1253,31 @@ function Services() {
         <h2 className="display">{t("services.title")}</h2>
       </div>
 
+      <div className="services__audiences" data-reveal>
+        <span className="services__audiences-label">{t("services.for")}</span>
+        {SERVICE_AUDIENCES.map((k, i) => (
+          <React.Fragment key={k}>
+            {i > 0 && <span className="services__audiences-sep" aria-hidden="true">·</span>}
+            <a className="services__audience" href="#work" onClick={() => reelFilter.set(k)}>
+              {t(`services.aud.${k}`)}
+            </a>
+          </React.Fragment>
+        ))}
+      </div>
+
       <div className="services__grid">
-        <div
-          className="services__animations-label"
-          aria-hidden="false"
-        >
-          <span className="services__animations-rule" aria-hidden="true" />
-          <span className="services__animations-text">{t("services.animationsLabel")}</span>
-          <span className="services__animations-rule" aria-hidden="true" />
-        </div>
-        {cards.map(renderCard)}
+        {cards.map((c, i) => (
+          <article key={c.n} className="service" data-reveal style={{ transitionDelay: `${i * 100}ms` }}>
+            <header className="service__head">
+              <span className="service__index">{roman[i]}</span>
+              <h3 className="service__title">{c.title}</h3>
+            </header>
+            <p className="service__lede">{br(c.lede)}</p>
+            <ul className="service__list">
+              {c.bullets.filter((b) => b && b.trim()).map((b, j) => <li key={j}>{b}</li>)}
+            </ul>
+          </article>
+        ))}
       </div>
     </section>
   );
@@ -1423,7 +1496,7 @@ function Builder() {
   const openLightbox = React.useContext(LightboxContext);
   const ENKI_IMG = "images/enki-marketplace.webp";
   return (
-    <section className="builder" data-screen-label="06 Builder">
+    <section className="builder" id="builder" data-screen-label="06 Builder">
       <div className="builder__grid">
         <div className="builder__left" data-reveal>
           <div className="builder__copy">
@@ -2083,6 +2156,7 @@ function Page() {
       {tw.grain && <div className="grain" aria-hidden="true" />}
 
       <Nav onChat={openBrief} />
+      <SectionRail />
       <main>
         <Hero progress={progress} onChat={openBrief} />
         <WorkedFor />
