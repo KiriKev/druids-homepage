@@ -81,3 +81,18 @@ Decision: horizontal labels beside the dots ("PROOFREEL  Work", mono 11px gold +
 Evidence: VERIFIED — 1340px: gap 48/48, strip 56–1269 = cards 56–1269, label fades after flash, hover shows it; 1760px: 8 labels visible, widest ends at 196px, content starts at 276px; 375px: rail hidden, gap 48/48, no overflow.
 Revert: this commit.
 Correction, same day (REPORTED, Kev): "das zweite Wort kann weg" — the plain section name is removed from the visible label; only the coined word shows. The name stays in each link's aria-label.
+
+### DEC-2026-12-08-05: Rail words always visible; the gutter makes room
+Context: Kev: "ich mochte schon, dass ich alle texte links an der seite sehe, aktuell ist das nur bei hoverover der fall". Below ~1530px the content column starts at the 51–61px gutter, under the ~125px wide rail.
+Options: overlay the words on the content (covers text) · asymmetric left padding (the gutter variable is symmetric, dozens of rules use it) · widen --gutter just enough from the rail breakpoint up · keep hover-only.
+Decision: from 1280px all eight words show, always. :root sets --gutter to max(default, 168px − centred-column margin), so content starts ≥160px from the left at every width; from ~1530px nothing changes because the centred column already clears the rail. Rail breakpoint moves from 1180 to 1280px (at 1180 the column would shrink to 852px). Flash state and hover overlay removed. The full-bleed logo marquee fades out before the rail column.
+Evidence: VERIFIED — words end / content starts: 1280px 123/168, 1340px 124/160, 1536px 126/162 (gutter unchanged 61.44px); 1200px no rail, gutter 48px; 1280px no element overflows the viewport, nav gaps 57px; a word's centre hits its section link.
+Revert: this commit.
+
+### DEC-2026-12-08-06: Subheadline without the triple "need"; role line
+Context: Kev: "need is redundant", and the role should read "Creative Strategist - Animator - Storyteller".
+Options (subheadline): drop the verb ("Attention for brands, a legend for communities…") · gapping ("…communities a legend, and families a memory kept") · vary the verb.
+Decision: vary the verb, same shape as the line he approved — "For brands that need attention, communities that want a legend, and families with a memory to keep." DE/RU alike. Role applied to hero.portraitRole, hero.eyebrow, footer.role and the page title ("Kev — Creative Strategist & Animator").
+Evidence: VERIFIED — hero and footer render the new strings in EN/DE/RU (browser probe at 1200px).
+Revert: this commit.
+

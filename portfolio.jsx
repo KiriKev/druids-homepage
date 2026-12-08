@@ -284,12 +284,12 @@ function LanguagePicker() {
 }
 
 // ─── Section rail ─────────────────────────────────────────────────
-// Left-edge orientation on wide screens: a dot per section, the current
-// one lit. Each stop carries a coined word (brand vocabulary, same in
-// every language) and, underneath it, the plain section name so the
-// coinage never has to carry the meaning alone. Inactive words show on
-// hover. Same 35% scroll horizon as the mobile dropdown. Hidden below
-// 1180px (CSS) where the gutter is too narrow for it.
+// Left-margin table of contents from 1280px up: a dot and a coined word
+// per section, always visible, the current one gold. The words are
+// brand vocabulary (same in every language) and each is the link to its
+// section; the plain section name lives in the link's aria-label. Same
+// 35% scroll horizon as the mobile dropdown. CSS widens the gutter just
+// enough that the content column never runs under the rail.
 const RAIL_STOPS = [
   { id: "top",          word: "Firstlight",  key: "rail.top" },
   { id: "services",     word: "Storycraft",  key: "nav.services" },
@@ -304,14 +304,6 @@ const RAIL_STOPS = [
 function SectionRail() {
   const t = useT();
   const [active, setActive] = useState(RAIL_STOPS[0].id);
-  // Where the margin is too narrow to keep labels up, the active label
-  // shows for a moment on every section change, then fades.
-  const [flash, setFlash] = useState(true);
-  useEffect(() => {
-    setFlash(true);
-    const id = setTimeout(() => setFlash(false), 2400);
-    return () => clearTimeout(id);
-  }, [active]);
   useEffect(() => {
     const els = RAIL_STOPS.map((s) => document.getElementById(s.id)).filter(Boolean);
     if (!els.length) return;
@@ -334,7 +326,7 @@ function SectionRail() {
     };
   }, []);
   return (
-    <nav className={`srail ${flash ? "is-flash" : ""}`} aria-label={t("rail.label")}>
+    <nav className="srail" aria-label={t("rail.label")}>
       <ol className="srail__list">
         {RAIL_STOPS.map((s) => {
           const on = s.id === active;
@@ -342,9 +334,7 @@ function SectionRail() {
             <li key={s.id} className={`srail__stop ${on ? "is-active" : ""}`}>
               <a href={`#${s.id}`} aria-current={on ? "location" : undefined} aria-label={`${s.word} — ${t(s.key)}`}>
                 <span className="srail__dot" aria-hidden="true" />
-                <span className="srail__label" aria-hidden="true">
-                  <span className="srail__word">{s.word}</span>
-                </span>
+                <span className="srail__word" aria-hidden="true">{s.word}</span>
               </a>
             </li>
           );

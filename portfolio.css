@@ -2792,36 +2792,26 @@ video.lb__media { cursor: default; outline: 1px solid var(--rule); }
 }
 
 /* ─── Section rail ──────────────────────────────────────────── */
-/* Fixed in the left margin from 1180px up: a dot per section, the
-   active one lit. Labels read horizontally — "PROOFREEL" — and sit
-   beside their dot as an overlay, so the dots never move. The coined word
-   stands alone; the plain section name is in the link's aria-label.
-   1180–1679px: the margin only fits dots, so the active label shows for
-   a moment on each section change (.is-flash) and on hover/focus.
-   ≥1680px: there is room, so the whole list stays visible as a table of
-   contents — every coined word, the active one gold. */
+/* Fixed in the left margin from 1280px up: a dot and a coined word per
+   section, always visible, the active one gold. Each word is part of
+   its section link. Below 1280px there is no rail; the nav carries
+   orientation there. */
 .srail {
   display: none;
   position: fixed;
-  left: clamp(10px, 1.2vw, 22px);
+  left: clamp(12px, 1.2vw, 22px);
   top: 50%;
   transform: translateY(-50%);
   z-index: 40;
 }
-@media (min-width: 1180px) {
-  .srail { display: block; }
-}
 .srail__list {
   list-style: none; margin: 0; padding: 0;
   display: flex; flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
-.srail__stop { position: relative; }
 .srail__stop a {
-  /* Right padding bridges the gap to the label so moving the pointer
-     from dot to word keeps the hover. */
-  display: flex; align-items: center;
-  padding: 6px 12px 6px 0;
+  display: flex; align-items: center; gap: 11px;
+  padding: 6px 0;
   color: var(--cream-dim);
   text-decoration: none;
   outline: none;
@@ -2834,55 +2824,40 @@ video.lb__media { cursor: default; outline: 1px solid var(--rule); }
   opacity: 0.55;
   transition: background .3s, box-shadow .3s, opacity .3s, transform .3s cubic-bezier(.2,.7,.2,1);
 }
+.srail__word {
+  font-family: var(--ff-mono);
+  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--cream-dim);
+  /* Legible over the hero film as well as over the ink background. */
+  text-shadow: 0 1px 8px rgba(7, 13, 12, 0.9), 0 0 2px rgba(7, 13, 12, 0.7);
+  transition: color .25s;
+}
 .srail__stop a:hover .srail__dot,
 .srail__stop a:focus-visible .srail__dot { opacity: 1; transform: scale(1.2); }
+.srail__stop a:hover .srail__word,
+.srail__stop a:focus-visible .srail__word { color: var(--cream); }
 .srail__stop a:focus-visible .srail__dot { outline: 1px solid var(--gold); outline-offset: 3px; }
 .srail__stop.is-active .srail__dot {
   background: var(--gold); border-color: var(--gold);
   box-shadow: 0 0 10px var(--gold-glow);
   opacity: 1;
 }
-.srail__label {
-  position: absolute;
-  left: 18px; top: 50%;
-  transform: translate(-4px, -50%);
-  display: flex; align-items: baseline; gap: 9px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: var(--ink);
-  border: 1px solid var(--rule);
-  white-space: nowrap;
-  cursor: pointer;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .3s, transform .35s cubic-bezier(.2,.7,.2,1);
-}
-.srail__word {
-  font-family: var(--ff-mono);
-  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--gold);
-}
-.srail__stop a:hover .srail__label,
-.srail__stop a:focus-visible .srail__label,
-.srail.is-flash .srail__stop.is-active .srail__label { opacity: 1; transform: translate(0, -50%); }
-/* A shown label is part of its link; the flash alone stays click-through
-   so it never swallows a click meant for the page beneath. */
-.srail__stop a:hover .srail__label,
-.srail__stop a:focus-visible .srail__label { pointer-events: auto; }
-@media (max-width: 1679px) {
-  /* One label at a time: pointing at another stop hides the active one. */
-  .srail__list:has(a:hover) .srail__stop.is-active:not(:hover) .srail__label { opacity: 0; }
-}
-@media (min-width: 1680px) {
-  .srail__label {
-    opacity: 1; transform: translate(0, -50%);
-    pointer-events: auto;
-    background: transparent; border-color: transparent;
-    padding-left: 6px;
-  }
-  .srail__stop:not(.is-active) .srail__word { color: var(--cream-dim); }
-  .srail__stop:not(.is-active) a:hover .srail__word { color: var(--gold); }
-}
+.srail__stop.is-active .srail__word { color: var(--gold); }
 @media (prefers-reduced-motion: reduce) {
-  .srail__dot, .srail__label { transition: none; }
+  .srail__dot, .srail__word { transition: none; }
+}
+@media (min-width: 1280px) {
+  .srail { display: block; }
+  /* Room for the rail (~150px): the content column must start at least
+     168px from the left edge. Wider than ~1530px the centred column
+     already does; below that the gutter grows by exactly the shortfall. */
+  :root {
+    --gutter: max(clamp(20px, 4vw, 64px), calc(168px - max(0px, (100vw - var(--maxw)) / 2)));
+  }
+  /* The logo marquee is full-bleed: fade it out before the rail column. */
+  .worked__marquee {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 150px, #000 240px, #000 92%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, transparent 150px, #000 240px, #000 92%, transparent 100%);
+  }
 }

@@ -20,13 +20,13 @@ const TR = {
     "rail.contact": "Contact",
     "nav.cta": "Let’s chat",
 
-    "hero.eyebrow": "Storyteller · Animator · Copywriter",
+    "hero.eyebrow": "Creative Strategist · Animator · Storyteller",
     "hero.headline": "Bring your story to life.",
-    "hero.sub": "For brands that need attention, communities that need a legend, and families that need a memory kept.",
+    "hero.sub": "For brands that need attention, communities that want a legend, and families with a memory to keep.",
     "hero.cta": "Let’s chat",
     "hero.seeWork": "See the work",
     "hero.portraitName": "Kevin Germin",
-    "hero.portraitRole": "Storyteller · Animator · Copywriter",
+    "hero.portraitRole": "Creative Strategist · Animator · Storyteller",
 
     "worked.label": "Worked For",
 
@@ -170,7 +170,7 @@ const TR = {
     "cta.meta3": "Berlin · worldwide",
 
     "footer.name": "Kevin Germin",
-    "footer.role": "Storyteller, Animator & Copywriter",
+    "footer.role": "Creative Strategist, Animator & Storyteller",
 
     "brief.eyebrow": "Let’s chat",
     "brief.title.a": "What do you want to ",
@@ -267,13 +267,13 @@ const TR = {
     "rail.contact": "Kontakt",
     "nav.cta": "Lass uns reden",
 
-    "hero.eyebrow": "Storyteller · Animator · Texter",
+    "hero.eyebrow": "Kreativstratege · Animator · Storyteller",
     "hero.headline": "Erwecke deine Geschichte zum Leben.",
-    "hero.sub": "Für Marken, die Aufmerksamkeit brauchen, Communities, die eine Legende brauchen, und Familien, die eine Erinnerung bewahren wollen.",
+    "hero.sub": "Für Marken, die Aufmerksamkeit brauchen, Communities, die sich eine Legende wünschen, und Familien mit einer Erinnerung, die bleiben soll.",
     "hero.cta": "Lass uns reden",
     "hero.seeWork": "Zur Arbeit",
     "hero.portraitName": "Kevin Germin",
-    "hero.portraitRole": "Storyteller · Animator · Texter",
+    "hero.portraitRole": "Kreativstratege · Animator · Storyteller",
 
     "worked.label": "Gearbeitet für",
 
@@ -420,7 +420,7 @@ const TR = {
     "cta.meta3": "Berlin · weltweit tätig",
 
     "footer.name": "Kevin Germin",
-    "footer.role": "Storyteller, Animator & Texter",
+    "footer.role": "Kreativstratege, Animator & Storyteller",
 
     "brief.eyebrow": "Lass uns reden",
     "brief.title.a": "Worüber möchtest du dich ",
@@ -518,13 +518,13 @@ const TR = {
     "rail.contact": "Контакт",
     "nav.cta": "Поговорим",
 
-    "hero.eyebrow": "Сторителлер · Аниматор · Копирайтер",
+    "hero.eyebrow": "Креативный стратег · Аниматор · Сторителлер",
     "hero.headline": "Оживи свою историю.",
-    "hero.sub": "Для брендов, которым нужно внимание, сообществ, которым нужна легенда, и семей, которым нужно сохранить память.",
+    "hero.sub": "Для брендов, которым нужно внимание, сообществ, которые хотят легенду, и семей, чью память стоит сохранить.",
     "hero.cta": "Поговорим",
     "hero.seeWork": "К работам",
     "hero.portraitName": "Кирилл Гермин",
-    "hero.portraitRole": "Сторителлер · Аниматор · Копирайтер",
+    "hero.portraitRole": "Креативный стратег · Аниматор · Сторителлер",
 
     "worked.label": "Работал для",
 
@@ -669,7 +669,7 @@ const TR = {
     "cta.meta3": "Берлин · работаю по всему миру",
 
     "footer.name": "Kevin Germin",
-    "footer.role": "Сторителлер, аниматор и копирайтер",
+    "footer.role": "Креативный стратег, аниматор и сторителлер",
 
     "brief.eyebrow": "Поговорим",
     "brief.title.a": "О чём хочешь ",
