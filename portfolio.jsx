@@ -1237,6 +1237,10 @@ function Approach() {
 // under the headline is the same axis the reel filters on, so every
 // audience is a deep link into #work, pre-filtered.
 const SERVICE_AUDIENCES = ["brand", "community", "private"];
+// Cards whose proof lives elsewhere get an outbound link under the bullets.
+const SERVICE_LINKS = {
+  1: "https://drive.google.com/drive/folders/1wRIJ8gFzgDEBlqoBthSPcMIu72YIwXWR",
+};
 
 function Services() {
   const t = useT();
@@ -1277,6 +1281,11 @@ function Services() {
             <ul className="service__list">
               {c.bullets.filter((b) => b && b.trim()).map((b, j) => <li key={j}>{b}</li>)}
             </ul>
+            {SERVICE_LINKS[c.n] && (
+              <a className="service__link" href={SERVICE_LINKS[c.n]} target="_blank" rel="noopener noreferrer">
+                {t(`services.${c.n}.link`)} <span aria-hidden="true">↗</span>
+              </a>
+            )}
           </article>
         ))}
       </div>

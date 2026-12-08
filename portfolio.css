@@ -1371,6 +1371,19 @@ image-slot[id^="tool-elevenlabs-"]::part(image) {
   color: var(--gold-glow);
 }
 .service__list li:hover::before { width: 22px; }
+.service__link {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 22px;
+  font-family: var(--ff-mono);
+  font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(201, 163, 92, 0.4);
+  padding-bottom: 3px;
+  transition: color .25s, border-color .25s;
+}
+.service__link:hover,
+.service__link:focus-visible { color: var(--gold-glow); border-color: var(--gold-glow); }
 
 .services__audiences {
   max-width: var(--maxw);
