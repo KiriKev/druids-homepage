@@ -1,5 +1,51 @@
 [
   {
+    "id": "2026-12-06-ugc-night-light",
+    "date": "2026-12-06",
+    "kind": "brand",
+    "src": "videos/ugc-night-light.mp4",
+    "poster": "posters/ugc-night-light.webp",
+    "aspect": "9/8",
+    "tag": {
+      "en": "AI UGC · Home product · With 3D blockout",
+      "de": "KI-UGC · Wohnprodukt · Mit 3D-Vorlage",
+      "ru": "ИИ-UGC · Товар для дома · С 3D-макетом"
+    },
+    "title": {
+      "en": "A night light, sold in one walk down the hallway.",
+      "de": "Ein Nachtlicht, verkauft auf einem Gang durch den Flur.",
+      "ru": "Ночник, проданный за одну прогулку по коридору."
+    },
+    "body": {
+      "en": "A creator-style ad for a plug-in night light: she talks to camera from bed, walks the dark hallway, the light comes on as she passes, and it pulls out of the socket as a torch. Every frame is generated — the creator, the flat, the product — and laid out first in the 3D blockout on the right.",
+      "de": "Ein Werbeclip im Stil echter Nutzervideos für ein Steck-Nachtlicht: Sie spricht vom Bett aus in die Kamera, geht durch den dunklen Flur, das Licht springt an, wenn sie vorbeigeht, und lässt sich als Taschenlampe aus der Steckdose ziehen. Jedes Bild ist generiert — die Frau, die Wohnung, das Produkt — und vorher in der 3D-Vorlage rechts angelegt.",
+      "ru": "Реклама в стиле пользовательского видео для ночника в розетку: она говорит в камеру из постели, идёт по тёмному коридору, свет включается, когда она проходит мимо, а ночник вынимается из розетки и работает как фонарик. Каждый кадр сгенерирован — девушка, квартира, продукт — и сначала выстроен в 3D-макете справа."
+    }
+  },
+  {
+    "id": "2026-12-04-ugc-day-creme",
+    "date": "2026-12-04",
+    "kind": "brand",
+    "src": "videos/ugc-day-creme.mp4",
+    "poster": "posters/ugc-day-creme.webp",
+    "aspect": "9/8",
+    "tag": {
+      "en": "AI UGC · Skincare · With 3D blockout",
+      "de": "KI-UGC · Hautpflege · Mit 3D-Vorlage",
+      "ru": "ИИ-UGC · Уход за кожей · С 3D-макетом"
+    },
+    "title": {
+      "en": "Even the behind-the-scenes is generated.",
+      "de": "Sogar der Blick hinter die Kulissen ist generiert.",
+      "ru": "Даже закулисье сгенерировано."
+    },
+    "body": {
+      "en": "A creator-style skincare spot: she steps out of a car in an old Japanese street and holds the day cream up to camera — then the shot pulls back to a film set with lights and crew. Car, street, set and crew are all generated. On the right, the 3D blockout that fixes camera, positions and timing before a single frame is rendered.",
+      "de": "Ein Hautpflege-Werbeclip im Stil echter Nutzervideos: Sie steigt in einer alten japanischen Gasse aus dem Auto und hält die Tagescreme in die Kamera — dann fährt das Bild zurück und zeigt ein Filmset mit Scheinwerfern und Filmteam. Auto, Gasse, Set und Team sind vollständig generiert. Rechts die 3D-Vorlage, mit der Kamera, Positionen und Ablauf feststehen, bevor ein einziges Bild entsteht.",
+      "ru": "Ролик ухода за кожей в стиле пользовательского видео: она выходит из машины на старой японской улочке и показывает в камеру дневной крем, а затем кадр отъезжает и открывает съёмочную площадку со светом и командой. Машина, улица, площадка и команда — всё сгенерировано. Справа — 3D-макет, который задаёт камеру, позиции и тайминг ещё до первого кадра."
+    }
+  },
+  {
     "id": "2026-09-26-psyopanime-second-dose",
     "date": "2026-09-26",
     "kind": "community",

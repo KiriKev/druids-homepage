@@ -51,3 +51,18 @@ Decision: fixed in one commit — headline "One story, four crafts." (grid has f
 Not changed (refuted or taste): `linkLabel` always "View on X" (every current link is an X post); listeners registered below 1180px (cost is eight rect reads); RU "Проекты" for Building; "Аниматор" ambiguity.
 Evidence: VERIFIED — see the workflow journal wf_508e139b-34a; post-fix browser probe recorded in the commit message.
 Revert: this commit.
+
+### DEC-2026-12-08-01: AI UGC and gameplay footage live in card III, still four crafts
+Context: Kev now sells AI UGC for brands and realistic footage of the currently viral game for engagement. Services had four cards; Kev asked for less text in October.
+Options: a fifth card "AI UGC" · fold it into card II (AI Animation) · turn card III (Content & Marketing) into "AI UGC & Marketing".
+Decision: card III becomes "AI UGC & Marketing" — lede "Content that looks filmed — no shoot, no cast, no set."; bullets: AI UGC for brands · realistic gameplay footage for engagement · campaigns and running content. Card II's "UGC-style spots" bullet becomes "Image films and campaign animations for brands" so UGC sits in one place. Dropped: "Personal brand and founder presence" (merged away, three-bullet cap). Headline stays "One story, four crafts."
+Evidence: VERIFIED — browser probe after the change, see the commit message.
+Revert: this commit.
+
+### DEC-2026-12-08-02: Two AI UGC pieces, shown with their 3D blockout
+Context: Kev supplied two split-screen files (2160×1920: final film left, 3D blockout right): "ai UGC.mp4" (day cream, mtime 2026-12-04) and "x timeline obsessed.mp4" (night light, mtime 2026-12-06).
+Options: crop to the final half only · keep the split-screen.
+Decision: keep the split-screen — final + blockout shows directed shots, not prompts; aspect 9/8 (span 4 → 6 when two share a row). kind brand. Dates from file mtimes (INFERRED as release dates). Transcoded h264 CRF 25, 1920 wide, faststart: 6.9 MB and 6.1 MB. Posters at 6.5 s (cream in hand) and 20.6 s (hand pulling the night light from the socket).
+Correction, same session: I first read the second clip as gameplay footage (first-person hallway); the frame at 20.6 s shows a hand pulling a plug-in night light from the socket, so it is a product UGC ad. No gameplay example exists yet; the gameplay offer lives only in the services copy.
+Evidence: VERIFIED — ffmpeg probe (17.05 s and 24.47 s, 2160x1920); frame contact sheets inspected.
+Revert: this commit; masters stay in C:\Users\ari76\Downloads.
