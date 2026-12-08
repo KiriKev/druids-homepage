@@ -80,4 +80,4 @@ Options (rail): vertical text larger · chapter readout in the nav · floating p
 Decision: horizontal labels beside the dots ("PROOFREEL  Work", mono 11px gold + body 12.5px). The margin decides how much shows: 1180–1679px only dots fit, so the active label shows for 2.4 s on every section change and on hover/focus (overlay with ink pill, dots never move); from 1680px all eight words stay visible as a table of contents, active one gold with its name. Strip: rules as wide as the card column, 48px above and 48px below.
 Evidence: VERIFIED — 1340px: gap 48/48, strip 56–1269 = cards 56–1269, label fades after flash, hover shows it; 1760px: 8 labels visible, widest ends at 196px, content starts at 276px; 375px: rail hidden, gap 48/48, no overflow.
 Revert: this commit.
-
+Correction, same day (REPORTED, Kev): "das zweite Wort kann weg" — the plain section name is removed from the visible label; only the coined word shows. The name stays in each link's aria-label.

@@ -2793,12 +2793,13 @@ video.lb__media { cursor: default; outline: 1px solid var(--rule); }
 
 /* ─── Section rail ──────────────────────────────────────────── */
 /* Fixed in the left margin from 1180px up: a dot per section, the
-   active one lit. Labels read horizontally — "PROOFREEL  Work" — and sit
-   beside their dot as an overlay, so the dots never move.
+   active one lit. Labels read horizontally — "PROOFREEL" — and sit
+   beside their dot as an overlay, so the dots never move. The coined word
+   stands alone; the plain section name is in the link's aria-label.
    1180–1679px: the margin only fits dots, so the active label shows for
    a moment on each section change (.is-flash) and on hover/focus.
    ≥1680px: there is room, so the whole list stays visible as a table of
-   contents — every coined word, the active one gold with its name. */
+   contents — every coined word, the active one gold. */
 .srail {
   display: none;
   position: fixed;
@@ -2817,8 +2818,10 @@ video.lb__media { cursor: default; outline: 1px solid var(--rule); }
 }
 .srail__stop { position: relative; }
 .srail__stop a {
+  /* Right padding bridges the gap to the label so moving the pointer
+     from dot to word keeps the hover. */
   display: flex; align-items: center;
-  padding: 6px 0;
+  padding: 6px 12px 6px 0;
   color: var(--cream-dim);
   text-decoration: none;
   outline: none;
@@ -2849,6 +2852,7 @@ video.lb__media { cursor: default; outline: 1px solid var(--rule); }
   background: var(--ink);
   border: 1px solid var(--rule);
   white-space: nowrap;
+  cursor: pointer;
   opacity: 0;
   pointer-events: none;
   transition: opacity .3s, transform .35s cubic-bezier(.2,.7,.2,1);
@@ -2858,14 +2862,13 @@ video.lb__media { cursor: default; outline: 1px solid var(--rule); }
   font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--gold);
 }
-.srail__name {
-  font-family: var(--ff-body);
-  font-size: 12.5px;
-  color: var(--cream);
-}
 .srail__stop a:hover .srail__label,
 .srail__stop a:focus-visible .srail__label,
 .srail.is-flash .srail__stop.is-active .srail__label { opacity: 1; transform: translate(0, -50%); }
+/* A shown label is part of its link; the flash alone stays click-through
+   so it never swallows a click meant for the page beneath. */
+.srail__stop a:hover .srail__label,
+.srail__stop a:focus-visible .srail__label { pointer-events: auto; }
 @media (max-width: 1679px) {
   /* One label at a time: pointing at another stop hides the active one. */
   .srail__list:has(a:hover) .srail__stop.is-active:not(:hover) .srail__label { opacity: 0; }
@@ -2873,13 +2876,12 @@ video.lb__media { cursor: default; outline: 1px solid var(--rule); }
 @media (min-width: 1680px) {
   .srail__label {
     opacity: 1; transform: translate(0, -50%);
+    pointer-events: auto;
     background: transparent; border-color: transparent;
     padding-left: 6px;
   }
   .srail__stop:not(.is-active) .srail__word { color: var(--cream-dim); }
-  .srail__stop:not(.is-active) .srail__name { display: none; }
   .srail__stop:not(.is-active) a:hover .srail__word { color: var(--gold); }
-  .srail__stop:not(.is-active) a:hover .srail__name { display: inline; }
 }
 @media (prefers-reduced-motion: reduce) {
   .srail__dot, .srail__label { transition: none; }

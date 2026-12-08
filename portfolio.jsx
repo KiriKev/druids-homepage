@@ -344,7 +344,6 @@ function SectionRail() {
                 <span className="srail__dot" aria-hidden="true" />
                 <span className="srail__label" aria-hidden="true">
                   <span className="srail__word">{s.word}</span>
-                  <span className="srail__name">{t(s.key)}</span>
                 </span>
               </a>
             </li>
