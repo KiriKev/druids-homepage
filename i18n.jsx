@@ -22,7 +22,7 @@ const TR = {
 
     "hero.eyebrow": "Storyteller · Animator · Copywriter",
     "hero.headline": "Bring your story to life.",
-    "hero.sub": "Immortalize your narratives, stories and messages as short films and animations that stay gripping for years.",
+    "hero.sub": "For brands that need attention, communities that need a legend, and families that need a memory kept.",
     "hero.cta": "Let’s chat",
     "hero.seeWork": "See the work",
     "hero.portraitName": "Kevin Germin",
@@ -269,7 +269,7 @@ const TR = {
 
     "hero.eyebrow": "Storyteller · Animator · Texter",
     "hero.headline": "Erwecke deine Geschichte zum Leben.",
-    "hero.sub": "Verewige deine Erzählungen, Geschichten und Aussagen als Kurzfilme und Animationen, die über Jahre fesselnd bleiben.",
+    "hero.sub": "Für Marken, die Aufmerksamkeit brauchen, Communities, die eine Legende brauchen, und Familien, die eine Erinnerung bewahren wollen.",
     "hero.cta": "Lass uns reden",
     "hero.seeWork": "Zur Arbeit",
     "hero.portraitName": "Kevin Germin",
@@ -520,7 +520,7 @@ const TR = {
 
     "hero.eyebrow": "Сторителлер · Аниматор · Копирайтер",
     "hero.headline": "Оживи свою историю.",
-    "hero.sub": "Увековечь свои рассказы, истории и послания в коротких фильмах и анимациях, которые держат внимание годами.",
+    "hero.sub": "Для брендов, которым нужно внимание, сообществ, которым нужна легенда, и семей, которым нужно сохранить память.",
     "hero.cta": "Поговорим",
     "hero.seeWork": "К работам",
     "hero.portraitName": "Кирилл Гермин",
