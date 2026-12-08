@@ -2862,6 +2862,11 @@ video.lb__media { cursor: default; outline: 1px solid var(--rule); }
 }
 .srail__word { font-size: 10.5px; letter-spacing: 0.22em; color: var(--gold); }
 .srail__name { font-size: 9px; letter-spacing: 0.16em; color: var(--cream-dim); }
+/* Below ~1400px the content column starts at the gutter (~50px), which
+   only fits the coined word; the plain name joins it on wider screens. */
+@media (max-width: 1399px) {
+  .srail__name { display: none; }
+}
 .srail__stop a:focus-visible .srail__dot { outline: 1px solid var(--gold); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .srail__dot, .srail__text { transition: none; }
