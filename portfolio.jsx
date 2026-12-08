@@ -304,6 +304,14 @@ const RAIL_STOPS = [
 function SectionRail() {
   const t = useT();
   const [active, setActive] = useState(RAIL_STOPS[0].id);
+  // Where the margin is too narrow to keep labels up, the active label
+  // shows for a moment on every section change, then fades.
+  const [flash, setFlash] = useState(true);
+  useEffect(() => {
+    setFlash(true);
+    const id = setTimeout(() => setFlash(false), 2400);
+    return () => clearTimeout(id);
+  }, [active]);
   useEffect(() => {
     const els = RAIL_STOPS.map((s) => document.getElementById(s.id)).filter(Boolean);
     if (!els.length) return;
@@ -326,7 +334,7 @@ function SectionRail() {
     };
   }, []);
   return (
-    <nav className="srail" aria-label={t("rail.label")}>
+    <nav className={`srail ${flash ? "is-flash" : ""}`} aria-label={t("rail.label")}>
       <ol className="srail__list">
         {RAIL_STOPS.map((s) => {
           const on = s.id === active;
@@ -334,7 +342,7 @@ function SectionRail() {
             <li key={s.id} className={`srail__stop ${on ? "is-active" : ""}`}>
               <a href={`#${s.id}`} aria-current={on ? "location" : undefined} aria-label={`${s.word} — ${t(s.key)}`}>
                 <span className="srail__dot" aria-hidden="true" />
-                <span className="srail__text" aria-hidden="true">
+                <span className="srail__label" aria-hidden="true">
                   <span className="srail__word">{s.word}</span>
                   <span className="srail__name">{t(s.key)}</span>
                 </span>

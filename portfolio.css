@@ -1297,7 +1297,7 @@ image-slot[id^="tool-elevenlabs-"]::part(image) {
 }
 .services__grid {
   max-width: var(--maxw);
-  margin: 40px auto 0;
+  margin: 8px auto 0;
   padding: 0 var(--gutter);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1383,9 +1383,12 @@ image-slot[id^="tool-elevenlabs-"]::part(image) {
 .service__link:focus-visible { color: var(--gold-glow); border-color: var(--gold-glow); }
 
 .services__audiences {
-  max-width: var(--maxw);
-  margin: 36px auto 0;
-  padding: 18px var(--gutter);
+  /* As wide as the card column below, and centred between the headline
+     and the cards' rules: 48px above, 8px grid gap + 40px card padding
+     below. */
+  width: calc(min(100%, var(--maxw)) - 2 * var(--gutter));
+  margin: 48px auto 0;
+  padding: 18px 0;
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-start;
   gap: 10px 16px;
   border-top: 1px solid var(--rule);
@@ -2789,14 +2792,17 @@ video.lb__media { cursor: default; outline: 1px solid var(--rule); }
 }
 
 /* ─── Section rail ──────────────────────────────────────────── */
-/* Fixed to the left gutter on wide screens. Dots for every stop, the
-   active one lit; its coined word + plain name unfold as vertical text
-   (reads bottom→top, like a book spine). Inactive words unfold on
-   hover/focus. Needs ~44px of gutter, so it only exists from 1180px up. */
+/* Fixed in the left margin from 1180px up: a dot per section, the
+   active one lit. Labels read horizontally — "PROOFREEL  Work" — and sit
+   beside their dot as an overlay, so the dots never move.
+   1180–1679px: the margin only fits dots, so the active label shows for
+   a moment on each section change (.is-flash) and on hover/focus.
+   ≥1680px: there is room, so the whole list stays visible as a table of
+   contents — every coined word, the active one gold with its name. */
 .srail {
   display: none;
   position: fixed;
-  left: clamp(8px, 1.1vw, 20px);
+  left: clamp(10px, 1.2vw, 22px);
   top: 50%;
   transform: translateY(-50%);
   z-index: 40;
@@ -2806,19 +2812,20 @@ video.lb__media { cursor: default; outline: 1px solid var(--rule); }
 }
 .srail__list {
   list-style: none; margin: 0; padding: 0;
-  display: flex; flex-direction: column; align-items: center;
-  gap: 16px;
+  display: flex; flex-direction: column;
+  gap: 4px;
 }
 .srail__stop { position: relative; }
 .srail__stop a {
-  display: flex; flex-direction: column; align-items: center;
-  gap: 8px;
+  display: flex; align-items: center;
+  padding: 6px 0;
   color: var(--cream-dim);
   text-decoration: none;
   outline: none;
 }
 .srail__dot {
-  width: 6px; height: 6px; border-radius: 50%;
+  flex: none;
+  width: 7px; height: 7px; border-radius: 50%;
   border: 1px solid currentColor;
   background: transparent;
   opacity: 0.55;
@@ -2826,48 +2833,54 @@ video.lb__media { cursor: default; outline: 1px solid var(--rule); }
 }
 .srail__stop a:hover .srail__dot,
 .srail__stop a:focus-visible .srail__dot { opacity: 1; transform: scale(1.2); }
+.srail__stop a:focus-visible .srail__dot { outline: 1px solid var(--gold); outline-offset: 3px; }
 .srail__stop.is-active .srail__dot {
   background: var(--gold); border-color: var(--gold);
   box-shadow: 0 0 10px var(--gold-glow);
   opacity: 1;
 }
-.srail__text {
-  /* Overlay beside the dot, centred on it, so unfolding never moves
-     the dots. One label at a time: hovering any stop hides the active
-     one's. Solid ink behind it because the worked-for marquee is
-     full-bleed and would otherwise scroll through the letters. */
+.srail__label {
   position: absolute;
-  left: 14px; top: 50%;
-  transform: translate(-6px, -50%);
-  display: flex; gap: 5px; align-items: flex-end;
-  padding: 4px 3px;
-  border-radius: 3px;
+  left: 18px; top: 50%;
+  transform: translate(-4px, -50%);
+  display: flex; align-items: baseline; gap: 9px;
+  padding: 5px 11px;
+  border-radius: 999px;
   background: var(--ink);
+  border: 1px solid var(--rule);
+  white-space: nowrap;
   opacity: 0;
   pointer-events: none;
   transition: opacity .3s, transform .35s cubic-bezier(.2,.7,.2,1);
 }
-.srail__stop.is-active .srail__text,
-.srail__stop a:hover .srail__text,
-.srail__stop a:focus-visible .srail__text { opacity: 1; transform: translate(0, -50%); }
-.srail__list:has(a:hover) .srail__stop.is-active:not(:hover) .srail__text { opacity: 0; }
-.srail__word,
-.srail__name {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
+.srail__word {
   font-family: var(--ff-mono);
-  text-transform: uppercase;
-  white-space: nowrap;
-  line-height: 1;
+  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--gold);
 }
-.srail__word { font-size: 10.5px; letter-spacing: 0.22em; color: var(--gold); }
-.srail__name { font-size: 9px; letter-spacing: 0.16em; color: var(--cream-dim); }
-/* Below ~1400px the content column starts at the gutter (~50px), which
-   only fits the coined word; the plain name joins it on wider screens. */
-@media (max-width: 1399px) {
-  .srail__name { display: none; }
+.srail__name {
+  font-family: var(--ff-body);
+  font-size: 12.5px;
+  color: var(--cream);
 }
-.srail__stop a:focus-visible .srail__dot { outline: 1px solid var(--gold); outline-offset: 3px; }
+.srail__stop a:hover .srail__label,
+.srail__stop a:focus-visible .srail__label,
+.srail.is-flash .srail__stop.is-active .srail__label { opacity: 1; transform: translate(0, -50%); }
+@media (max-width: 1679px) {
+  /* One label at a time: pointing at another stop hides the active one. */
+  .srail__list:has(a:hover) .srail__stop.is-active:not(:hover) .srail__label { opacity: 0; }
+}
+@media (min-width: 1680px) {
+  .srail__label {
+    opacity: 1; transform: translate(0, -50%);
+    background: transparent; border-color: transparent;
+    padding-left: 6px;
+  }
+  .srail__stop:not(.is-active) .srail__word { color: var(--cream-dim); }
+  .srail__stop:not(.is-active) .srail__name { display: none; }
+  .srail__stop:not(.is-active) a:hover .srail__word { color: var(--gold); }
+  .srail__stop:not(.is-active) a:hover .srail__name { display: inline; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .srail__dot, .srail__text { transition: none; }
+  .srail__dot, .srail__label { transition: none; }
 }

@@ -73,3 +73,11 @@ Options (mine, for the wording only): keep three bullets per card · let Creativ
 Decision: Creative Strategy gets four bullets (copy · AI UGC · gameplay footage · campaigns with scripts and voice direction) and keeps the copy-portfolio link; AI Animation unchanged; card III titled "Web3, Automation & Consulting" with the old card IV lede and bullets. Headline "One story, three crafts." Grid: three across, one column below 900px. Bullet count now comes from the dictionary (a missing key is dropped, not rendered). Supersedes the card layout of DEC-2026-10-19-02 and DEC-2026-12-08-01.
 Evidence: VERIFIED — browser probe in the commit message.
 Revert: this commit.
+
+### DEC-2026-12-08-04: Section rail reads horizontally; audience strip centred
+Context: Kev: the vertical rail text "kann man gar nicht lesen", and the gap between the audience strip and the cards looks weird; he asked for the strip centred vertically between headline and cards.
+Options (rail): vertical text larger · chapter readout in the nav · floating pill bottom-left · horizontal labels beside the dots.
+Decision: horizontal labels beside the dots ("PROOFREEL  Work", mono 11px gold + body 12.5px). The margin decides how much shows: 1180–1679px only dots fit, so the active label shows for 2.4 s on every section change and on hover/focus (overlay with ink pill, dots never move); from 1680px all eight words stay visible as a table of contents, active one gold with its name. Strip: rules as wide as the card column, 48px above and 48px below.
+Evidence: VERIFIED — 1340px: gap 48/48, strip 56–1269 = cards 56–1269, label fades after flash, hover shows it; 1760px: 8 labels visible, widest ends at 196px, content starts at 276px; 375px: rail hidden, gap 48/48, no overflow.
+Revert: this commit.
+
