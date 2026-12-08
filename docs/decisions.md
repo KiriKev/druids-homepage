@@ -66,3 +66,10 @@ Decision: keep the split-screen — final + blockout shows directed shots, not p
 Correction, same session: I first read the second clip as gameplay footage (first-person hallway); the frame at 20.6 s shows a hand pulling a plug-in night light from the socket, so it is a product UGC ad. No gameplay example exists yet; the gameplay offer lives only in the services copy.
 Evidence: VERIFIED — ffmpeg probe (17.05 s and 24.47 s, 2160x1920); frame contact sheets inspected.
 Revert: this commit; masters stay in C:\Users\ari76\Downloads.
+
+### DEC-2026-12-08-03: Three crafts — Creative Strategy absorbs Copywriting and AI UGC & Marketing
+Context: Kev (REPORTED, his instruction): "Creative Strategy" = Copywriting + AI UGC + Marketing as one section, then AI Animation, then Web3 & Automation & Consulting.
+Options (mine, for the wording only): keep three bullets per card · let Creative Strategy carry four.
+Decision: Creative Strategy gets four bullets (copy · AI UGC · gameplay footage · campaigns with scripts and voice direction) and keeps the copy-portfolio link; AI Animation unchanged; card III titled "Web3, Automation & Consulting" with the old card IV lede and bullets. Headline "One story, three crafts." Grid: three across, one column below 900px. Bullet count now comes from the dictionary (a missing key is dropped, not rendered). Supersedes the card layout of DEC-2026-10-19-02 and DEC-2026-12-08-01.
+Evidence: VERIFIED — browser probe in the commit message.
+Revert: this commit.

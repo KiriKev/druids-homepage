@@ -1300,14 +1300,11 @@ image-slot[id^="tool-elevenlabs-"]::part(image) {
   margin: 40px auto 0;
   padding: 0 var(--gutter);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: clamp(20px, 2vw, 32px) clamp(24px, 2.4vw, 40px);
   align-items: start;
 }
-@media (max-width: 1180px) {
-  .services__grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 640px) {
+@media (max-width: 900px) {
   .services__grid { grid-template-columns: 1fr; gap: 8px; }
 }
 .service {

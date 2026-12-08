@@ -1244,13 +1244,16 @@ const SERVICE_LINKS = {
 
 function Services() {
   const t = useT();
-  const cards = [1, 2, 3, 4].map((n) => ({
+  // Bullets b1..b4; a key the dictionary lacks comes back as the key
+  // itself, so it is dropped rather than rendered.
+  const bullet = (n, b) => { const k = `services.${n}.b${b}`; const v = t(k); return v === k ? "" : v; };
+  const cards = [1, 2, 3].map((n) => ({
     n,
     title: t(`services.${n}.title`),
     lede: t(`services.${n}.lede`),
-    bullets: [1, 2, 3].map((b) => t(`services.${n}.b${b}`)),
+    bullets: [1, 2, 3, 4].map((b) => bullet(n, b)),
   }));
-  const roman = ["I.", "II.", "III.", "IV."];
+  const roman = ["I.", "II.", "III."];
   return (
     <section className="services" id="services" data-screen-label="04 Services">
       <div className="section-head" data-reveal>
