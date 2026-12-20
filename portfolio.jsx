@@ -902,8 +902,7 @@ function VideoPlayer({ src, poster, t, preview = false, playLabelKey = "work.pla
 // One portfolio section, one data source. Every piece lives in
 // work.json (one entry per clip) and renders newest-first in the
 // editorial grid: media on top, tag / title / body underneath — the
-// same read as the original hand-built reel, just additive. The home
-// page shows the newest REEL_HOME_MAX; work.html shows everything.
+// same read as the original hand-built reel, just additive. Both pages show the full reel.
 // Three audiences — brand / community / private — drive the filter
 // chips and the Services audience strip. Clips that share a `series` key (retainer /
 // running brand content) collapse into ONE tile with a clip count, so
@@ -924,7 +923,6 @@ function VideoPlayer({ src, poster, t, preview = false, playLabelKey = "work.pla
 const REEL_MANIFEST = "work.json";
 // Bump whenever work.json changes — index.html bumps the scripts, this bumps the data.
 const REEL_MANIFEST_V = 9;
-const REEL_HOME_MAX = 8;
 const REEL_KINDS = ["all", "ads", "brand", "ugc", "animation", "community", "private"];
 
 // Localised field: string, or { en, de, ru } → current language, EN fallback.
@@ -1125,9 +1123,8 @@ function ReelTile({ e, span, armed, onOpen, t, lang }) {
   );
 }
 
-// Filter chips + editorial grid. `limit` caps the count (home page) and
-// adds the archive link; work.html passes none.
-function ReelBody({ limit }) {
+// Both pages share the same filters and complete grid.
+function ReelBody() {
   const t = useT();
   const [lang] = useLang();
   const openLightbox = React.useContext(LightboxContext);
@@ -1146,8 +1143,7 @@ function ReelBody({ limit }) {
     return () => io.disconnect();
   }, [entries]);
 
-  const shown = (entries || []).filter((e) => filter === "all" || e.kind === filter || e.filters.includes(filter));
-  const visible = limit ? shown.slice(0, limit) : shown;
+  const visible = (entries || []).filter((e) => filter === "all" || e.kind === filter || e.filters.includes(filter));
   const spans = reelSpans(visible);
 
   const open = (e) => {
@@ -1181,20 +1177,12 @@ function ReelBody({ limit }) {
         </div>
       </div>
 
-      <div ref={gridRef} className="reel__grid" data-reveal>
+      <div ref={gridRef} className="reel__grid">
         {visible.map((e, i) => (
           <ReelTile key={e.key} e={e} span={spans[i]} armed={armed} onOpen={() => open(e)} t={t} lang={lang} />
         ))}
         {entries && !visible.length && <p className="reel__empty">{t("reel.empty")}</p>}
       </div>
-
-      {limit && shown.length > limit && (
-        <div className="reel__more" data-reveal>
-          <a className="btn btn--ghost" href="work.html">
-            {t("reel.archive")} <span className="btn__arrow">→</span>
-          </a>
-        </div>
-      )}
     </>
   );
 }
@@ -1222,7 +1210,7 @@ function Work() {
           <span>{br(t("work.disclaimer"))}</span>
         </p>
       </div>
-      <ReelBody limit={REEL_HOME_MAX} />
+      <ReelBody />
     </section>
   );
 }
