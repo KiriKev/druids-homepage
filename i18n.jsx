@@ -32,7 +32,7 @@ const TR = {
 
     "work.eyebrow": "Selected",
     "work.title": "Frames from the reel.",
-    "work.disclaimer": "Here’s a selection of my work. To protect privacy, I’ve included only excerpts from some films.",
+    "work.disclaimer": "A selection of my work, including ads, brand films and short films, some shown only in part to protect privacy.",
     "work.playFull": "Play full video",
     "work.play": "Play",
     "work.pause": "Pause",
@@ -283,7 +283,7 @@ const TR = {
 
     "work.eyebrow": "Ausgewählte Arbeiten",
     "work.title": "Bilder aus der Filmrolle.",
-    "work.disclaimer": "Hier findest du eine Auswahl meiner Arbeiten. Zum Schutz der Privatsphäre zeige ich von einigen Filmen nur Ausschnitte.",
+    "work.disclaimer": "Eine Auswahl meiner Werbespots, Markenfilme und Kurzfilme, die ich zum Schutz der Privatsphäre teils nur in Ausschnitten zeige.",
     "work.playFull": "Vollständiges Video abspielen",
     "work.play": "Abspielen",
     "work.pause": "Pause",
@@ -538,7 +538,7 @@ const TR = {
 
     "work.eyebrow": "Избранное",
     "work.title": "Кадры из ролика.",
-    "work.disclaimer": "Здесь собраны примеры моих работ. Чтобы сохранить конфиденциальность, некоторые фильмы я показываю только в отрывках.",
+    "work.disclaimer": "Подборка моих рекламных роликов, имиджевых фильмов и короткометражек, некоторые из которых я показываю лишь фрагментами для сохранения конфиденциальности.",
     "work.playFull": "Смотреть полное видео",
     "work.play": "Воспроизвести",
     "work.pause": "Пауза",
