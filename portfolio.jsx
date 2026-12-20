@@ -230,7 +230,7 @@ function LanguagePicker() {
   return (
     <div className="lang" ref={wrapRef} aria-label="Language">
       {/* Inline three-flag picker — desktop. */}
-      <div className="lang__inline" role="radiogroup" aria-label="Language">
+      <div className="lang__inline" role="group" aria-label="Language">
         {langs.map((l) => (
           <button
             key={l.code}
@@ -923,9 +923,9 @@ function VideoPlayer({ src, poster, t, preview = false, playLabelKey = "work.pla
 // to decode a frame.
 const REEL_MANIFEST = "work.json";
 // Bump whenever work.json changes — index.html bumps the scripts, this bumps the data.
-const REEL_MANIFEST_V = 5;
-const REEL_HOME_MAX = 6;
-const REEL_KINDS = ["all", "brand", "community", "private"];
+const REEL_MANIFEST_V = 6;
+const REEL_HOME_MAX = 8;
+const REEL_KINDS = ["all", "ads", "brand", "ugc", "animation", "hybrid", "community", "private"];
 
 // Localised field: string, or { en, de, ru } → current language, EN fallback.
 function L(v, lang) {
@@ -985,6 +985,7 @@ function useReelEntries() {
             key,
             clips,
             date: last.date,
+            filters: lead.filters || [],
             closing: last.closing || 0,
             kind: REEL_KINDS.includes(last.kind) && last.kind !== "all" ? last.kind : "private",
             client: last.client || null,
@@ -1146,7 +1147,7 @@ function ReelBody({ limit }) {
     return () => io.disconnect();
   }, [entries]);
 
-  const shown = (entries || []).filter((e) => filter === "all" || e.kind === filter);
+  const shown = (entries || []).filter((e) => filter === "all" || e.kind === filter || e.filters.includes(filter));
   const closing = shown.filter(e => e.closing).sort((a, b) => a.closing - b.closing);
   const regular = shown.filter(e => !e.closing);
   const visible = (limit ? regular.slice(0, Math.max(0, limit - closing.length)) : regular).concat(closing);
@@ -1173,8 +1174,7 @@ function ReelBody({ limit }) {
             <button
               key={k}
               type="button"
-              role="radio"
-              aria-checked={filter === k}
+              aria-pressed={filter === k}
               className={`reel__chip ${filter === k ? "is-active" : ""}`}
               onClick={() => setFilter(k)}
             >

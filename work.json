@@ -20,7 +20,8 @@
       "en": "A creator-style ad for a plug-in night light: she talks to camera from bed, walks the dark hallway, the light comes on as she passes, and it pulls out of the socket as a torch. Every frame is generated — the creator, the flat, the product — and laid out first in the 3D blockout on the right.",
       "de": "Ein Werbeclip im Stil echter Nutzervideos für ein Steck-Nachtlicht: Sie spricht vom Bett aus in die Kamera, geht durch den dunklen Flur, das Licht springt an, wenn sie vorbeigeht, und lässt sich als Taschenlampe aus der Steckdose ziehen. Jedes Bild ist generiert — die Frau, die Wohnung, das Produkt — und vorher in der 3D-Vorlage rechts angelegt.",
       "ru": "Реклама в стиле пользовательского видео для ночника в розетку: она говорит в камеру из постели, идёт по тёмному коридору, свет включается, когда она проходит мимо, а ночник вынимается из розетки и работает как фонарик. Каждый кадр сгенерирован — девушка, квартира, продукт — и сначала выстроен в 3D-макете справа."
-    }
+    },
+    "filters": ["ads", "ugc"]
   },
   {
     "id": "2026-12-04-ugc-day-creme",
@@ -43,7 +44,8 @@
       "en": "A creator-style skincare spot: she steps out of a car in an old Japanese street and holds the day cream up to camera — then the shot pulls back to a film set with lights and crew. Car, street, set and crew are all generated. On the right, the 3D blockout that fixes camera, positions and timing before a single frame is rendered.",
       "de": "Ein Hautpflege-Werbeclip im Stil echter Nutzervideos: Sie steigt in einer alten japanischen Gasse aus dem Auto und hält die Tagescreme in die Kamera — dann fährt das Bild zurück und zeigt ein Filmset mit Scheinwerfern und Filmteam. Auto, Gasse, Set und Team sind vollständig generiert. Rechts die 3D-Vorlage, mit der Kamera, Positionen und Ablauf feststehen, bevor ein einziges Bild entsteht.",
       "ru": "Ролик ухода за кожей в стиле пользовательского видео: она выходит из машины на старой японской улочке и показывает в камеру дневной крем, а затем кадр отъезжает и открывает съёмочную площадку со светом и командой. Машина, улица, площадка и команда — всё сгенерировано. Справа — 3D-макет, который задаёт камеру, позиции и тайминг ещё до первого кадра."
-    }
+    },
+    "filters": ["ads", "ugc"]
   },
   {
     "id": "2026-09-26-psyopanime-second-dose",
@@ -66,7 +68,8 @@
       "en": "PsyopAnime’s contest asked for a controversial news segment in its own style. Mine builds on the released Fauci emails and makes the case that he knew the second mRNA dose could trigger cytokine storms linked to miscarriages — explained through animation, while parodying his appearance before Congress. Three minutes, scripted, voiced and animated end to end.",
       "de": "PsyopAnimes Wettbewerb verlangte einen kontroversen Nachrichtenbeitrag im Stil des Kanals. Meiner stützt sich auf die veröffentlichten Fauci-E-Mails und legt dar, dass er wusste, dass die zweite mRNA-Dosis Zytokinstürme auslösen kann, die mit Fehlgeburten in Verbindung stehen — per Animation erklärt, während sein Auftritt vor dem Kongress parodiert wird. Drei Minuten, von Skript über Stimme bis Animation aus einer Hand.",
       "ru": "Конкурс PsyopAnime требовал провокационный новостной сюжет в их стиле. Мой опирается на обнародованные письма Фаучи и показывает, что он знал: вторая доза мРНК-вакцины может вызывать цитокиновый шторм, связанный с выкидышами. Объяснено через анимацию, с пародией на его выступление перед Конгрессом. Три минуты: сценарий, озвучка и анимация — всё от начала до конца."
-    }
+    },
+    "filters": ["animation"]
   },
   {
     "id": "2026-09-04-toad-03",
@@ -81,7 +84,8 @@
       "en": "This is how legends start.",
       "de": "So beginnen Legenden.",
       "ru": "Так начинаются легенды."
-    }
+    },
+    "filters": ["animation"]
   },
   {
     "id": "2026-09-04-toad-04",
@@ -96,7 +100,8 @@
       "en": "The final battle will be epic.",
       "de": "Die letzte Schlacht wird episch.",
       "ru": "Финальная битва будет эпической."
-    }
+    },
+    "filters": ["animation"]
   },
   {
     "id": "2026-08-26-toad-02",
@@ -111,7 +116,8 @@
       "en": "No one can stop us.",
       "de": "Niemand kann uns aufhalten.",
       "ru": "Нас никому не остановить."
-    }
+    },
+    "filters": ["animation"]
   },
   {
     "id": "2026-08-23-toad-01",
@@ -141,7 +147,8 @@
       "en": "The $TOAD community wanted its run to an all-time high told as a story, not a chart: four connected animations, each released as a chapter the holders rally around.",
       "de": "Die $TOAD-Community wollte ihren Weg zum Allzeithoch als Geschichte erzählt sehen, nicht als Chart: vier zusammenhängende Animationen, jede als Kapitel veröffentlicht, hinter dem sich die Holder versammeln.",
       "ru": "Сообщество $TOAD хотело увидеть свой путь к историческому максимуму как историю, а не как график: четыре связанные анимации, каждая — глава, вокруг которой собираются холдеры."
-    }
+    },
+    "filters": ["animation"]
   },
   {
     "id": "2026-08-19-marinas-erbe-1",
@@ -281,13 +288,64 @@
       "en": "The drive to Solana Summit Germany was filmed on location across multiple real-world sets. On arrival, the film shifts from professional cinematography to an entirely AI-generated event sequence.",
       "de": "Die Fahrt zum Solana Summit Germany wurde an mehreren realen Drehorten professionell gefilmt. Mit dem Eintritt in die Veranstaltung wechselt der Film von realen Aufnahmen zu einer vollständig KI-generierten Summit-Sequenz.",
       "ru": "Поездку на Solana Summit Germany профессионально сняли на нескольких реальных площадках. С момента прибытия на саммит начинается эпизод, полностью созданный с помощью ИИ."
+    },
+    "filters": ["hybrid", "animation"]
+  },
+  {
+    "id": "2026-12-20-hiya-hook-4",
+    "date": "2026-12-20",
+    "kind": "brand",
+    "filters": ["ads", "animation"],
+    "closing": 2,
+    "src": "videos/hiya-hook-4.mp4",
+    "poster": "posters/hiya-hook-4.jpg",
+    "aspect": "9/16",
+    "tag": {
+      "en": "Hiya · Animated ad · 92 sec",
+      "de": "Hiya · Animierter Werbespot · 92 Sek.",
+      "ru": "Hiya · Анимационная реклама · 92 сек."
+    },
+    "title": {
+      "en": "The apple slices are still there.",
+      "de": "Die Apfelstücke bleiben liegen.",
+      "ru": "Яблочные дольки остались на подносе."
+    },
+    "body": {
+      "en": "The burger and fries disappear in seconds. The apple slices stay put. I used that small detail to open a story about teen nutrition for Hiya, with everything from the fries to the teenager’s hair made to look like yarn.",
+      "de": "Burger und Pommes sind in Sekunden weg. Die Apfelstücke bleiben liegen. Mit diesem kleinen Detail beginnt mein Spot für Hiya über Ernährung im Teenageralter. Von den Pommes bis zu den Haaren der Figur sieht alles aus wie aus Garn gehäkelt.",
+      "ru": "Бургер и картошка фри исчезают за секунды. Дольки яблока остаются. С этой детали начинается мой ролик для Hiya о питании подростков. Всё, от картошки до волос героини, выглядит связанным из пряжи."
+    }
+  },
+  {
+    "id": "2026-12-17-ava-may",
+    "date": "2026-12-17",
+    "kind": "brand",
+    "filters": ["ads"],
+    "closing": 3,
+    "src": "videos/ava-may.mp4",
+    "poster": "posters/ava-may.jpg",
+    "aspect": "540/697",
+    "tag": {
+      "en": "Ava & May · Scented candle ad · 45 sec",
+      "de": "Ava & May · Duftkerzen-Spot · 45 Sek.",
+      "ru": "Ava & May · Реклама ароматической свечи · 45 сек."
+    },
+    "title": {
+      "en": "What does Dresden smell like in December?",
+      "de": "Wie duftet Dresden im Dezember?",
+      "ru": "Чем пахнет Дрезден в декабре?"
+    },
+    "body": {
+      "en": "A cardamom pod, an almond cracking open, vanilla scraped from the bean. In this spot for Dresden Spiced Shortbread, I bring the scent to life in close-up long before the candle is lit.",
+      "de": "Eine Kardamomkapsel, eine Mandel, die auseinanderbricht, und frisch ausgekratztes Vanillemark. Im Spot für die Duftkerze Dresden Spiced Shortbread erzählen diese Nahaufnahmen schon vom Duft, lange bevor der Docht brennt.",
+      "ru": "Коробочка кардамона, расколотый миндаль и семена ванили на лезвии ножа. В ролике о свече Dresden Spiced Shortbread я показываю аромат крупным планом задолго до того, как загорается фитиль."
     }
   },
   {
     "id": "2026-12-20-prototype",
     "date": "2026-12-20",
-    "kind": "private",
-    "closing": 2,
+    "kind": "animation",
+    "closing": 4,
     "link": "https://x.com/0xKiriKev/status/2132674323303514543",
     "src": "videos/prototype.mp4",
     "poster": "posters/prototype.jpg",
