@@ -923,7 +923,7 @@ function VideoPlayer({ src, poster, t, preview = false, playLabelKey = "work.pla
 // to decode a frame.
 const REEL_MANIFEST = "work.json";
 // Bump whenever work.json changes — index.html bumps the scripts, this bumps the data.
-const REEL_MANIFEST_V = 8;
+const REEL_MANIFEST_V = 9;
 const REEL_HOME_MAX = 8;
 const REEL_KINDS = ["all", "ads", "brand", "ugc", "animation", "community", "private"];
 
