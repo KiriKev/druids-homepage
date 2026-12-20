@@ -1297,7 +1297,7 @@ image-slot[id^="tool-elevenlabs-"]::part(image) {
 }
 .services__grid {
   max-width: var(--maxw);
-  margin: 8px auto 0;
+  margin: 0 auto;
   padding: 0 var(--gutter);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1305,11 +1305,11 @@ image-slot[id^="tool-elevenlabs-"]::part(image) {
   align-items: start;
 }
 @media (max-width: 900px) {
-  .services__grid { grid-template-columns: 1fr; gap: 8px; }
+  .services__grid { grid-template-columns: 1fr; gap: 48px; }
 }
 .service {
   position: relative;
-  padding: 40px 0 0;
+  padding: 0;
 }
 .service__head {
   display: flex; align-items: baseline; gap: 18px;
@@ -1383,16 +1383,12 @@ image-slot[id^="tool-elevenlabs-"]::part(image) {
 .service__link:focus-visible { color: var(--gold-glow); border-color: var(--gold-glow); }
 
 .services__audiences {
-  /* As wide as the card column below, and centred between the headline
-     and the cards' rules: 48px above, 8px grid gap + 40px card padding
-     below. */
   width: calc(min(100%, var(--maxw)) - 2 * var(--gutter));
   margin: 48px auto 0;
   padding: 18px 0;
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-start;
   gap: 10px 16px;
   border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
   font-family: var(--ff-display);
   font-size: clamp(19px, 1.7vw, 26px);
   letter-spacing: 0.02em;
