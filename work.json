@@ -259,10 +259,36 @@
     }
   },
   {
+    "id": "2026-06-01-hybrid",
+    "date": "2026-06-01",
+    "kind": "community",
+    "closing": 1,
+    "link": "https://x.com/0xKiriKev/status/2061538218978185356",
+    "src": "videos/hybrid.mp4",
+    "poster": "posters/hybrid.jpg",
+    "aspect": "16/9",
+    "tag": {
+      "en": "Hybrid animation · 58 sec",
+      "de": "Hybridanimation · 58 Sek.",
+      "ru": "Гибридная анимация · 58 сек."
+    },
+    "title": {
+      "en": "A ride to Solana Summit Germany",
+      "de": "Unterwegs zum Solana Summit Germany",
+      "ru": "По пути на Solana Summit Germany"
+    },
+    "body": {
+      "en": "Two masks, a purple Lamborghini and a single destination. I mixed animation with live footage to take you from the passenger seat to the front row at Solana Summit Germany.",
+      "de": "Zwei Masken, ein violetter Lamborghini und ein Ziel. Mit Animation und Realaufnahmen nehme ich dich vom Beifahrersitz mit in die erste Reihe beim Solana Summit Germany.",
+      "ru": "Две маски, фиолетовый Lamborghini и одна цель. Я объединил анимацию и живые съёмки, чтобы перенести зрителя с пассажирского сиденья в первый ряд на Solana Summit Germany."
+    }
+  },
+  {
     "id": "2026-12-20-prototype",
     "date": "2026-12-20",
     "kind": "private",
-    "closing": true,
+    "closing": 2,
+    "link": "https://x.com/0xKiriKev/status/2132674323303514543",
     "src": "videos/prototype.mp4",
     "poster": "posters/prototype.jpg",
     "aspect": "53/27",

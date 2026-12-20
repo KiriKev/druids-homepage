@@ -85,7 +85,7 @@ function Lightbox({ items, startIndex, onClose }) {
           <span className="lb__caption-title">{cur.caption}</span>
           {cur.link && (
             <a className="lb__caption-link" href={cur.link} target="_blank" rel="noopener noreferrer">
-              {cur.linkLabel} <span aria-hidden="true">↗</span>
+              <XMark /> {cur.linkLabel}
             </a>
           )}
         </div>
@@ -923,7 +923,7 @@ function VideoPlayer({ src, poster, t, preview = false, playLabelKey = "work.pla
 // to decode a frame.
 const REEL_MANIFEST = "work.json";
 // Bump whenever work.json changes — index.html bumps the scripts, this bumps the data.
-const REEL_MANIFEST_V = 3;
+const REEL_MANIFEST_V = 4;
 const REEL_HOME_MAX = 6;
 const REEL_KINDS = ["all", "brand", "community", "private"];
 
@@ -985,7 +985,7 @@ function useReelEntries() {
             key,
             clips,
             date: last.date,
-            closing: last.closing === true,
+            closing: last.closing || 0,
             kind: REEL_KINDS.includes(last.kind) && last.kind !== "all" ? last.kind : "private",
             client: last.client || null,
             tag: (isSeries ? lead.tag : last.tag) || null,
@@ -1052,6 +1052,14 @@ function reelSpans(entries) {
 // One tile. Hover (desktop) plays a muted preview in place; click opens
 // the lightbox. `armed` gates mounting the <video> until the reel is
 // near the viewport; the poster paints regardless.
+function XMark() {
+  return (
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M18.9 2H22l-7.5 8.6L23.3 22h-6.9L11 14.9 4.8 22H1.7l7.8-8.9L1 2h7.1l4.9 6.5L18.9 2Zm-1.1 18h1.9L7.1 3.9h-2L17.8 20Z" />
+    </svg>
+  );
+}
+
 function ReelTile({ e, span, armed, onOpen, t, lang }) {
   const vRef = useRef(null);
   const play = () => { const v = vRef.current; if (v) v.play().catch(() => {}); };
@@ -1100,7 +1108,16 @@ function ReelTile({ e, span, armed, onOpen, t, lang }) {
         </span>
       </button>
       <figcaption className="rtile__cap">
-        <span className="rtile__tag">{meta}</span>
+        <span className="rtile__tag" style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          {meta}
+          {!e.series && e.clips[0].link && (
+            <a href={e.clips[0].link} target="_blank" rel="noopener noreferrer"
+              aria-label={title + " — " + t("reel.onX")}
+              style={{ display: "inline-flex", padding: 6, color: "inherit" }}>
+              <XMark />
+            </a>
+          )}
+        </span>
         <h3 className="rtile__title">{title}</h3>
         {body && <p className="rtile__body">{br(body)}</p>}
       </figcaption>
@@ -1130,9 +1147,9 @@ function ReelBody({ limit }) {
   }, [entries]);
 
   const shown = (entries || []).filter((e) => filter === "all" || e.kind === filter);
-  // Preserve the newest selection on home, then place the closing film last.
-  const visible = (limit ? shown.slice(0, limit) : [...shown])
-    .sort((a, b) => Number(a.closing) - Number(b.closing));
+  const closing = shown.filter(e => e.closing).sort((a, b) => a.closing - b.closing);
+  const regular = shown.filter(e => !e.closing);
+  const visible = (limit ? regular.slice(0, Math.max(0, limit - closing.length)) : regular).concat(closing);
   const spans = reelSpans(visible);
 
   const open = (e) => {
