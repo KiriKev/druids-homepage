@@ -257,5 +257,29 @@
       "de": "Zuschauer, die auf Filme reagieren, die ich für Menschen gemacht habe, die ich nie getroffen habe. Die Arbeit reist, kommt an und bleibt jahrelang.",
       "ru": "Это когда ты собираешь видео для людей, которых никогда не видел, а в итоге управляешь сердцебиением всего зала."
     }
+  },
+  {
+    "id": "2026-12-20-prototype",
+    "date": "2026-12-20",
+    "kind": "private",
+    "closing": true,
+    "src": "videos/prototype.mp4",
+    "poster": "posters/prototype.jpg",
+    "aspect": "53/27",
+    "tag": {
+      "en": "Prototype · AI short film · 45 sec",
+      "de": "Prototyp · KI-Kurzfilm · 45 Sek.",
+      "ru": "Прототип · ИИ-короткометражка · 45 сек."
+    },
+    "title": {
+      "en": "One prompt. One image. Undivided attention.",
+      "de": "Ein Prompt. Ein Bild. Volle Aufmerksamkeit.",
+      "ru": "Один промпт. Один кадр. Всё внимание."
+    },
+    "body": {
+      "en": "After just three tests, I made this 45-second film with one prompt and one reference image to see how far I could push Kling 4.5 – Preview. I choreographed the camera, the robotic arms and the android’s first movements, from the click of a connector to the instant she takes control.",
+      "de": "Nach nur drei Tests habe ich diesen 45-Sekunden-Film mit einem Prompt und einem Referenzbild umgesetzt. Ich wollte zeigen, was Kling 4.5 – Preview leisten kann. Vom Einrasten eines Steckers bis zu dem Moment, in dem die Androidin die Kontrolle übernimmt, habe ich Kamerafahrten, Roboterarme und ihre ersten Bewegungen aufeinander abgestimmt.",
+      "ru": "После трёх тестов я создал этот 45-секундный фильм с помощью одного промпта и одного референсного изображения, чтобы показать возможности Kling 4.5 – Preview. Я согласовал движение камеры и роботизированных рук с первыми движениями андроида — от щелчка разъёма до момента, когда она берёт управление на себя."
+    }
   }
 ]

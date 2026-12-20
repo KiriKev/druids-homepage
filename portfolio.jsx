@@ -923,7 +923,7 @@ function VideoPlayer({ src, poster, t, preview = false, playLabelKey = "work.pla
 // to decode a frame.
 const REEL_MANIFEST = "work.json";
 // Bump whenever work.json changes — index.html bumps the scripts, this bumps the data.
-const REEL_MANIFEST_V = 2;
+const REEL_MANIFEST_V = 3;
 const REEL_HOME_MAX = 6;
 const REEL_KINDS = ["all", "brand", "community", "private"];
 
@@ -985,6 +985,7 @@ function useReelEntries() {
             key,
             clips,
             date: last.date,
+            closing: last.closing === true,
             kind: REEL_KINDS.includes(last.kind) && last.kind !== "all" ? last.kind : "private",
             client: last.client || null,
             tag: (isSeries ? lead.tag : last.tag) || null,
@@ -1129,7 +1130,9 @@ function ReelBody({ limit }) {
   }, [entries]);
 
   const shown = (entries || []).filter((e) => filter === "all" || e.kind === filter);
-  const visible = limit ? shown.slice(0, limit) : shown;
+  // Preserve the newest selection on home, then place the closing film last.
+  const visible = (limit ? shown.slice(0, limit) : [...shown])
+    .sort((a, b) => Number(a.closing) - Number(b.closing));
   const spans = reelSpans(visible);
 
   const open = (e) => {
