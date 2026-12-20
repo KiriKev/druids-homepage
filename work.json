@@ -266,32 +266,6 @@
     }
   },
   {
-    "id": "2026-06-01-hybrid",
-    "date": "2026-06-01",
-    "kind": "community",
-    "closing": 1,
-    "link": "https://x.com/0xKiriKev/status/2061538218978185356",
-    "src": "videos/hybrid.mp4",
-    "poster": "posters/hybrid.jpg",
-    "aspect": "16/9",
-    "tag": {
-      "en": "Hybrid animation · 58 sec",
-      "de": "Hybridanimation · 58 Sek.",
-      "ru": "Гибридная анимация · 58 сек."
-    },
-    "title": {
-      "en": "A ride to Solana Summit Germany",
-      "de": "Unterwegs zum Solana Summit Germany",
-      "ru": "По пути на Solana Summit Germany"
-    },
-    "body": {
-      "en": "The drive to Solana Summit Germany was filmed on location across multiple real-world sets. On arrival, the film shifts from professional cinematography to an entirely AI-generated event sequence.",
-      "de": "Die Fahrt zum Solana Summit Germany wurde an mehreren realen Drehorten professionell gefilmt. Mit dem Eintritt in die Veranstaltung wechselt der Film von realen Aufnahmen zu einer vollständig KI-generierten Summit-Sequenz.",
-      "ru": "Поездку на Solana Summit Germany профессионально сняли на нескольких реальных площадках. С момента прибытия на саммит начинается эпизод, полностью созданный с помощью ИИ."
-    },
-    "filters": ["hybrid", "animation"]
-  },
-  {
     "id": "2026-12-20-hiya-hook-4",
     "date": "2026-12-20",
     "kind": "brand",

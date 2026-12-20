@@ -923,9 +923,9 @@ function VideoPlayer({ src, poster, t, preview = false, playLabelKey = "work.pla
 // to decode a frame.
 const REEL_MANIFEST = "work.json";
 // Bump whenever work.json changes — index.html bumps the scripts, this bumps the data.
-const REEL_MANIFEST_V = 6;
+const REEL_MANIFEST_V = 7;
 const REEL_HOME_MAX = 8;
-const REEL_KINDS = ["all", "ads", "brand", "ugc", "animation", "hybrid", "community", "private"];
+const REEL_KINDS = ["all", "ads", "brand", "ugc", "animation", "community", "private"];
 
 // Localised field: string, or { en, de, ru } → current language, EN fallback.
 function L(v, lang) {
@@ -1203,6 +1203,13 @@ function ReelBody({ limit }) {
 }
 
 function Work() {
+  // The fragment target is created after the browser's initial anchor lookup.
+  useEffect(() => {
+    if (window.location.hash === "#work") {
+      document.getElementById("work")?.scrollIntoView({ behavior: "instant", block: "start" });
+    }
+  }, []);
+
   const t = useT();
   return (
     <section className="work reel" id="work" data-screen-label="02 Work">
