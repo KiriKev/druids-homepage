@@ -2085,6 +2085,14 @@ function Footer() {
       ),
     },
     {
+      name: "LinkedIn", href: "https://www.linkedin.com/in/kevingermin/",
+      svg: (
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path fillRule="evenodd" d="M5 2h14a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3ZM6.7 5a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM5.25 9.7V19h2.9V9.7Zm4.8 0V19h2.9v-4.6c0-1.3.25-2.45 1.8-2.45 1.5 0 1.55 1.35 1.55 2.55V19h2.9v-5.1c0-2.5-.55-4.45-3.48-4.45-1.4 0-2.34.77-2.72 1.5h-.04V9.7Z"/>
+        </svg>
+      ),
+    },
+    {
       name: "Email", href: "mailto:kgermin@tuta.io",
       svg: (
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" aria-hidden="true">
