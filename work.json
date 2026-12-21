@@ -354,5 +354,29 @@
       "de": "Zuschauer, die auf Filme reagieren, die ich für Menschen gemacht habe, die ich nie getroffen habe. Die Arbeit reist, kommt an und bleibt jahrelang.",
       "ru": "Это когда ты собираешь видео для людей, которых никогда не видел, а в итоге управляешь сердцебиением всего зала."
     }
+  },
+  {
+    "id": "2025-06-24-berlin-identity",
+    "date": "2025-06-24",
+    "kind": "community",
+    "filters": [
+      "ads"
+    ],
+    "link": "https://x.com/Alts_Anonymous/status/1937579458904441271",
+    "src": "videos/berlin-identity.mp4",
+    "poster": "posters/berlin-identity.jpg",
+    "aspect": "16/9",
+    "tag": {
+      "en": "Independent project · Live-action promo"
+    },
+    "title": {
+      "en": "Decentralized identity in Berlin’s underground"
+    },
+    "credit": {
+      "en": "Actor · Location scouting & shot planning"
+    },
+    "body": {
+      "en": "We made this promo for a blockchain network focused on decentralized identity. The network wanted the raw energy of Berlin’s underground. I acted in the film, chose locations across the city and planned the shots for each stop. Together we sourced pyrotechnics, filmed on location and cut the final piece."
+    }
   }
 ]
