@@ -7,10 +7,16 @@
     "src": "videos/prototype.mp4",
     "poster": "posters/prototype.jpg",
     "aspect": "53/27",
+    "featured": 1,
+    "credit": {
+      "en": "Camera and movement choreography",
+      "de": "Kamera- und Bewegungs­choreografie",
+      "ru": "Хореография камеры и движений"
+    },
     "tag": {
-      "en": "Prototype · AI short film · 45 sec",
-      "de": "Prototyp · KI-Kurzfilm · 45 Sek.",
-      "ru": "Прототип · ИИ-короткометражка · 45 сек."
+      "en": "Cyborg · AI short film · 0:45",
+      "de": "Cyborg · KI-Kurzfilm · 0:45",
+      "ru": "Киборг · ИИ-фильм · 0:45"
     },
     "title": {
       "en": "One prompt. One image. Undivided attention.",
@@ -31,10 +37,16 @@
     "src": "videos/hiya-hook-4.mp4",
     "poster": "posters/hiya-hook-4.jpg",
     "aspect": "9/16",
+    "featured": 3,
+    "credit": {
+      "en": "Opening concept and yarn-style storytelling",
+      "de": "Einstiegsidee und Erzählung im Häkelstil",
+      "ru": "Идея вступления и история в вязаном стиле"
+    },
     "tag": {
-      "en": "Hiya · Animated ad · 92 sec",
-      "de": "Hiya · Animierter Werbespot · 92 Sek.",
-      "ru": "Hiya · Анимационная реклама · 92 сек."
+      "en": "Hiya · Animated ad · 1:32",
+      "de": "Hiya · Animierter Spot · 1:32",
+      "ru": "Hiya · Анимационная реклама · 1:32"
     },
     "title": {
       "en": "The apple slices are still there.",
@@ -127,9 +139,9 @@
     "poster": "posters/psyopanime-second-dose.webp",
     "aspect": "16/9",
     "tag": {
-      "en": "PsyopAnime · News Parody · 3 min",
-      "de": "PsyopAnime · Nachrichtenparodie · 3 Min.",
-      "ru": "PsyopAnime · Пародия на новости · 3 мин"
+      "en": "PsyopAnime · Personal Project · Contest Entry",
+      "de": "PsyopAnime · Eigenprojekt · Wettbewerbsbeitrag",
+      "ru": "PsyopAnime · Личный проект · Конкурсная работа"
     },
     "title": {
       "en": "The miscarriages they kept quiet.",
@@ -229,10 +241,16 @@
     "src": "videos/marinas-erbe-1.mp4",
     "poster": "posters/marinas-erbe-1.webp",
     "aspect": "16/9",
+    "featured": 2,
+    "credit": {
+      "en": "Screenplay, dialogue and voice direction notes",
+      "de": "Drehbuch, Dialoge und Sprechregie-Anweisungen",
+      "ru": "Сценарий, диалоги и указания для озвучки"
+    },
     "tag": {
-      "en": "Private · Family History",
-      "de": "Privat · Familiengeschichte",
-      "ru": "Частное · Семейная история"
+      "en": "Narrative · Client Commission · 4:16",
+      "de": "Erzählfilm · Auftragsarbeit · 4:16",
+      "ru": "Игровой фильм · На заказ · 4:16"
     },
     "title": {
       "en": "A sugar bowl, carried out of history.",

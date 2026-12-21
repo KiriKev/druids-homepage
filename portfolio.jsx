@@ -922,7 +922,7 @@ function VideoPlayer({ src, poster, t, preview = false, playLabelKey = "work.pla
 // to decode a frame.
 const REEL_MANIFEST = "work.json";
 // Bump whenever work.json changes — index.html bumps the scripts, this bumps the data.
-const REEL_MANIFEST_V = 9;
+const REEL_MANIFEST_V = 10;
 const REEL_KINDS = ["all", "ads", "brand", "ugc", "animation", "community", "private"];
 
 // Localised field: string, or { en, de, ru } → current language, EN fallback.
@@ -983,6 +983,8 @@ function useReelEntries() {
             key,
             clips,
             date: last.date,
+            featured: lead.featured,
+            credit: lead.credit,
             filters: lead.filters || [],
             kind: REEL_KINDS.includes(last.kind) && last.kind !== "all" ? last.kind : "private",
             client: last.client || null,
@@ -1058,7 +1060,7 @@ function XMark() {
   );
 }
 
-function ReelTile({ e, span, armed, onOpen, t, lang }) {
+function ReelTile({ e, featured, span, armed, onOpen, t, lang }) {
   const vRef = useRef(null);
   const play = () => { const v = vRef.current; if (v) v.play().catch(() => {}); };
   const stop = () => { const v = vRef.current; if (v) { v.pause(); try { v.currentTime = 0; } catch (_) {} } };
@@ -1072,8 +1074,8 @@ function ReelTile({ e, span, armed, onOpen, t, lang }) {
     <figure className={`rtile ${e.series ? "rtile--series" : ""}`} style={{ "--span": span }}>
       <button
         type="button"
-        className="rtile__media"
-        style={{ aspectRatio: e.aspect }}
+        className={featured ? "rtile__media rtile__media--featured" : "rtile__media"}
+        style={{ aspectRatio: featured ? "16/9" : e.aspect }}
         onClick={onOpen}
         onMouseEnter={play}
         onMouseLeave={stop}
@@ -1117,6 +1119,7 @@ function ReelTile({ e, span, armed, onOpen, t, lang }) {
           )}
         </span>
         <h3 className="rtile__title">{title}</h3>
+        {e.credit && <p className="rtile__credit">{L(e.credit, lang)}</p>}
         {body && <p className="rtile__body">{br(body)}</p>}
       </figcaption>
     </figure>
@@ -1144,7 +1147,11 @@ function ReelBody() {
   }, [entries]);
 
   const visible = (entries || []).filter((e) => filter === "all" || e.kind === filter || e.filters.includes(filter));
-  const spans = reelSpans(visible);
+  const featured = filter === "all"
+    ? visible.filter(e => e.featured).sort((a, b) => a.featured - b.featured)
+    : [];
+  const rest = featured.length ? visible.filter(e => !e.featured) : visible;
+  const spans = reelSpans(rest);
 
   const open = (e) => {
     const items = e.clips.map((c) => ({
@@ -1178,7 +1185,10 @@ function ReelBody() {
       </div>
 
       <div ref={gridRef} className="reel__grid">
-        {visible.map((e, i) => (
+        {featured.map(e => (
+          <ReelTile key={e.key} e={e} featured span={4} armed={armed} onOpen={() => open(e)} t={t} lang={lang} />
+        ))}
+        {rest.map((e, i) => (
           <ReelTile key={e.key} e={e} span={spans[i]} armed={armed} onOpen={() => open(e)} t={t} lang={lang} />
         ))}
         {entries && !visible.length && <p className="reel__empty">{t("reel.empty")}</p>}

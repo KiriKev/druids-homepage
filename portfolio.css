@@ -779,18 +779,18 @@ html { scroll-behavior: smooth; }
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 14px;
-    position: static;
+    gap: 23px;
+    position: relative;
     margin: 20px 0 28px;
     right: auto; top: auto; bottom: auto; transform: none;
   }
-  .hero__portrait--inline image-slot { width: 64px; height: 64px; }
+  .hero__portrait--inline image-slot { flex: 0 0 64px; width: 64px; height: 64px; }
   .hero__portrait--inline .hero__portrait-ring {
     width: 78px; height: 78px; top: 50%; left: 32px;
     transform: translate(-50%, -50%);
     animation: ringRotateInline 18s linear infinite;
   }
-  .hero__portrait--inline .hero__portrait-meta { text-align: left; }
+  .hero__portrait--inline .hero__portrait-meta { min-width: 0; overflow-wrap: anywhere; text-align: left; }
 }
 
 /* ─── Worked for ─────────────────────────────────────────────── */
@@ -1204,6 +1204,17 @@ image-slot[id^="tool-elevenlabs-"]::part(image) {
   margin: 0 0 12px;
   color: var(--cream);
   text-wrap: balance;
+}
+.rtile__credit {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--cream);
+}
+.rtile__media--featured :is(img, video) { object-fit: contain; }
+.rtile__media--featured + figcaption .rtile__tag {
+  min-height: 30px;
+  letter-spacing: .12em;
+  line-height: 1.5;
 }
 .rtile__body {
   margin: 0;
