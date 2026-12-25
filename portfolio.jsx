@@ -922,7 +922,7 @@ function VideoPlayer({ src, poster, t, preview = false, playLabelKey = "work.pla
 // to decode a frame.
 const REEL_MANIFEST = "work.json";
 // Bump whenever work.json changes — index.html bumps the scripts, this bumps the data.
-const REEL_MANIFEST_V = 12;
+const REEL_MANIFEST_V = 13;
 const REEL_KINDS = ["all", "ads", "brand", "ugc", "animation", "community", "private"];
 
 // Localised field: string, or { en, de, ru } → current language, EN fallback.
